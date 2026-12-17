@@ -1,28 +1,31 @@
-<title>Foretec</title>
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Foretec runs live forecasting and trading competitions on real European electricity market data. Every entry is scored on the money it would actually have made.">
+<title>EnergyLeague: live AI trading competition on European power markets</title>
+<meta name="description" content="EnergyLeague is a live AI trading competition on European power markets. Teams bid day-ahead, trade intraday and carry the imbalance at real prices. Three prized monthly rounds, April to June 2027, €20k+ prize pool.">
 <meta name="theme-color" content="#E6F0F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1F3A" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://foretec.be/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://foretec.be/">
-<meta property="og:site_name" content="Foretec">
-<meta property="og:title" content="Foretec: live competitions on European power markets">
-<meta property="og:description" content="Participants forecast, bid across day-ahead and intraday, and carry the imbalance. Every entry is scored on the money it would actually have made.">
+<meta property="og:site_name" content="EnergyLeague">
+<meta property="og:title" content="EnergyLeague: a live AI trading competition on European power markets">
+<meta property="og:description" content="Three prized monthly rounds on live market data, April to June 2027. €20k+ prize pool. Data, tech and media partner categories open.">
 <meta property="og:image" content="https://foretec.be/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EnergyLeague: a live AI trading competition on European power markets. April to June 2027, €20k+ prize pool.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://foretec.be/og.png">
-<meta property="og:image:alt" content="Foretec: every desk wants a proven track record. There is nowhere to build one. Live forecasting and trading competitions on European power markets.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Inter:ital,wght@1,900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Inter:ital,wght@1,700;1,800;1,900&display=swap">
 
 <style>
 :root{
@@ -30,7 +33,7 @@
   --ink:#0B1F3A; --ink2:#4E6578; --rule:#C6D9E0;
   --blue:#3F6C8B; --blue-ink:#3F6C8B; --blue-soft:#DCE9EF;
   --amber:#B24B77; --amber-soft:#F7E4EC;
-  --green:#24735A; --green-soft:#D9EDE3;
+  --green:#24735A; --green-soft:#D9EDE3; --league:#3D8F73;
   --shadow:0 1px 2px rgba(11,31,58,.06), 0 10px 26px -14px rgba(11,31,58,.28);
 }
 @media (prefers-color-scheme:dark){
@@ -39,7 +42,7 @@
     --ink:#E6F0F2; --ink2:#7DAAC7; --rule:#1E3B60;
     --blue:#7DAAC7; --blue-ink:#9CC3D9; --blue-soft:#152F52;
     --amber:#FFC1DD; --amber-soft:#2C1A28;
-    --green:#7FCBAA; --green-soft:#12332A;
+    --green:#7FCBAA; --green-soft:#12332A; --league:#7FCBAA;
     --shadow:0 1px 2px rgba(0,0,0,.45), 0 10px 26px -14px rgba(0,0,0,.75);
   }
 }
@@ -48,1157 +51,450 @@
   --ink:#E6F0F2; --ink2:#7DAAC7; --rule:#1E3B60;
   --blue:#7DAAC7; --blue-ink:#9CC3D9; --blue-soft:#152F52;
   --amber:#FFC1DD; --amber-soft:#2C1A28;
-  --green:#7FCBAA; --green-soft:#12332A;
+  --green:#7FCBAA; --green-soft:#12332A; --league:#7FCBAA;
   --shadow:0 1px 2px rgba(0,0,0,.45), 0 10px 26px -14px rgba(0,0,0,.75);
 }
 
 *{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-padding-top:90px}
 body{
   margin:0; background:var(--ground); color:var(--ink);
   font-family:Archivo,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  font-size:16px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
 }
-.wrap{max-width:1060px; margin:0 auto; padding:0 28px}
-.measure{max-width:66ch}
+.wrap{max-width:1080px; margin:0 auto; padding:0 28px}
+@media(max-width:520px){ .wrap{padding:0 16px} }
 
-h1,h2{font-family:Archivo,sans-serif; font-weight:700; text-wrap:balance; margin:0}
-h1{font-size:clamp(2.15rem,4.9vw,3.35rem); line-height:1.06; letter-spacing:-.038em}
-h2{font-size:clamp(1.6rem,3vw,2.1rem); line-height:1.14; letter-spacing:-.032em}
-h3{font-family:Archivo,sans-serif; font-size:1.08rem; font-weight:600; letter-spacing:-.018em; margin:0}
+h1,h2{font-family:Inter,system-ui,sans-serif; font-style:italic; font-weight:800; text-wrap:balance; margin:0; letter-spacing:-.035em}
+h1{font-size:clamp(2.2rem,5.2vw,3.6rem); line-height:1.05}
+h2{font-size:clamp(1.55rem,3vw,2.15rem); line-height:1.12}
+h3{font-family:Archivo,sans-serif; font-size:1.06rem; font-weight:600; letter-spacing:-.015em; margin:0}
 p{margin:0}
 a{color:var(--blue-ink)}
+.lede{font-size:1.1rem; color:var(--ink2); line-height:1.6; max-width:60ch}
+.mono{font-family:"Geist Mono",ui-monospace,monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink2)}
+.small{font-size:.84rem; color:var(--ink2); line-height:1.55}
 
-.lede{font-size:1.12rem; color:var(--ink2); line-height:1.62}
-.num{font-family:"Geist Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums}
-.mono{font-family:"Geist Mono",ui-monospace,monospace; font-size:.72rem; letter-spacing:.11em; text-transform:uppercase; color:var(--ink2)}
-
+/* ---------- header ---------- */
 header.top{border-bottom:1px solid var(--rule); background:var(--ground); position:sticky; top:0; z-index:20}
-.top-in{display:flex; align-items:center; justify-content:space-between; gap:20px; height:78px}
-.mark{
-  text-decoration:none;
-  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  font-weight:900; font-style:italic; font-size:2.05rem; letter-spacing:-.032em;
-  line-height:1; color:var(--ink);
-}
-@media(max-width:520px){ .mark{font-size:1.6rem} }
+.top-in{display:flex; align-items:center; justify-content:space-between; gap:20px; height:74px}
+.logo{display:flex; align-items:center; gap:9px; text-decoration:none; color:var(--ink)}
+.logo svg{width:34px; height:34px; display:block; flex:0 0 auto}
+.word{font-family:Inter,system-ui,sans-serif; font-weight:900; font-style:italic; font-size:1.65rem; letter-spacing:-.04em; line-height:1; color:var(--ink)}
+.word em{font-style:italic; color:var(--league)}
+.m-ink{fill:var(--ink)} .m-win{fill:var(--league)}
+@media(max-width:520px){ .word{font-size:1.35rem} .logo svg{width:28px; height:28px} }
 .top-nav{display:flex; gap:24px; align-items:center}
 .top-nav a{font-size:.86rem; color:var(--ink2); text-decoration:none; border-bottom:1px solid transparent; padding-bottom:2px}
 .top-nav a:hover{color:var(--ink); border-bottom-color:var(--rule)}
-.top-nav a.cta{color:var(--ink); font-weight:500; border-bottom-color:var(--blue)}
-.top-nav a.on{color:var(--ink); border-bottom-color:var(--rule)}
-@media(max-width:640px){ .top-nav a.hide-sm{display:none} }
+.top-nav a.cta{color:var(--ink); font-weight:600; border-bottom-color:var(--league)}
+.dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px var(--green-soft); margin-left:7px; vertical-align:1px}
+@media(max-width:760px){ .top-nav a.hide-sm{display:none} }
 
-.hero{padding-top:78px}
-.hero .lede{margin-top:24px; max-width:58ch}
-
-/* ---------- portfolio band ---------- */
-.assets{margin:22px 0 4px; display:flex; align-items:center; gap:34px; flex-wrap:wrap}
-.map{width:150px; height:auto; flex:0 0 auto; display:block}
-.map .land{fill:none; stroke:var(--rule); stroke-width:1.4; stroke-linejoin:round}
-.map .zone{fill:var(--blue-soft); stroke:var(--blue); stroke-width:1.4; stroke-linejoin:round}
-.map .pin{fill:var(--amber)}
-.map text{font-family:"Geist Mono",monospace; font-size:9px; letter-spacing:.08em; fill:var(--ink2)}
-.map text.on{fill:var(--blue-ink)}
-.asset{display:flex; align-items:center; gap:13px}
-.asset svg{flex:0 0 auto; color:var(--blue)}
-.asset .ico{fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
-.asset .ico.solid{fill:var(--blue-soft); stroke:currentColor}
-.asset .spark{fill:var(--amber); stroke:none}
-.asset b{display:block; font-weight:600; font-size:.95rem; letter-spacing:-.012em}
-.asset span{display:block; color:var(--ink2); font-size:.83rem; line-height:1.4}
-@media(max-width:560px){ .assets{gap:22px} }
-
-.strip{margin:38px 0 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:16px 0 11px}
-.bars{display:flex; align-items:flex-end; gap:1px; height:58px}
-.bars i{flex:1 1 0; display:block; background:var(--blue); opacity:.45}
-.bars i.hot{background:var(--amber); opacity:.95}
-.strip-cap{margin-top:9px}
-
-/* ---------- demo ---------- */
-.demo{margin:40px 0 0; background:var(--surface); border:1px solid var(--rule); border-radius:3px; box-shadow:var(--shadow); overflow:hidden}
-.demo-head{padding:26px 28px 6px}
-.demo-head p{margin-top:10px; color:var(--ink2); font-size:.95rem; max-width:70ch}
-.chart-box{padding:6px 18px 0; position:relative}
-.chart{width:100%; height:auto; display:block; touch-action:none; cursor:col-resize}
-.chart .grid{stroke:var(--rule); stroke-width:1}
-.chart .zero{stroke:var(--rule); stroke-width:1}
-.chart .c-da{fill:none; stroke:var(--blue); stroke-width:2.4}
-.chart .c-id{fill:none; stroke:var(--green); stroke-width:2; stroke-dasharray:7 5}
-.chart .opt{stroke:var(--blue); stroke-width:1; stroke-dasharray:3 4; opacity:.65}
-.chart .cursor{stroke:var(--ink); stroke-width:1.25}
-.chart .band{fill:var(--green); opacity:.19}
-.chart text{font-family:"Geist Mono",monospace; font-size:11px; fill:var(--ink2)}
-.chart text.big{font-size:13px; fill:var(--ink)}
-.chart text.big.g{fill:var(--green)}
-
-.legend{
-  margin:0 10px; display:flex; gap:22px; align-items:center;
-  font-family:"Geist Mono",monospace; font-size:.74rem; color:var(--ink2);
+/* ---------- hero ---------- */
+.hero{padding-top:76px}
+.hero .lede{margin-top:22px}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); margin-top:44px; border-top:1px solid var(--rule)}
+.stat{padding:20px 24px 4px 0}
+.stat + .stat{padding-left:24px; border-left:1px solid var(--rule)}
+.stat b{display:block; font-family:Inter,system-ui,sans-serif; font-style:italic; font-weight:800; font-size:clamp(1.6rem,3.2vw,2.2rem); letter-spacing:-.035em; line-height:1.1}
+.stat span{display:block; margin-top:6px; color:var(--ink2); font-size:.9rem; line-height:1.45}
+@media(max-width:640px){
+  .stats{grid-template-columns:1fr}
+  .stat, .stat + .stat{padding:16px 0; border-left:0; border-top:1px solid var(--rule)}
+  .stat:first-child{border-top:0}
 }
-.legend i{display:inline-block; width:22px; margin-right:7px; vertical-align:middle}
-.legend .s-da{border-top:2.4px solid var(--blue)}
-.legend .s-id{border-top:2px dashed var(--green)}
-.slider-row{padding:10px 28px 6px}
-input[type=range]{width:100%; margin:6px 0 0; accent-color:var(--blue)}
-input[type=range]:focus-visible{outline:2px solid var(--blue); outline-offset:4px}
+.strip{margin:36px 0 0}
+.bars{display:flex; align-items:flex-end; gap:2px; height:52px}
+.bars i{flex:1 1 0; display:block; background:var(--blue); opacity:.32; border-radius:1px}
+.bars i.hot{background:var(--league); opacity:1}
+.actions{display:flex; gap:14px; flex-wrap:wrap; margin-top:34px}
+.btn{display:inline-block; font:inherit; font-size:.93rem; font-weight:600; text-decoration:none; color:var(--ground); background:var(--ink); border:1px solid var(--ink); border-radius:2px; padding:12px 20px; cursor:pointer}
+.btn.ghost{background:transparent; color:var(--ink); border-color:var(--rule)}
+.btn:hover{opacity:.86}
+.btn:focus-visible{outline:2px solid var(--blue); outline-offset:3px}
 
-.panel{display:grid; grid-template-columns:1fr 1fr 1.5fr; gap:0; border-top:1px solid var(--rule); margin-top:20px}
-@media(max-width:800px){ .panel{grid-template-columns:1fr 1fr} .panel .verdict-cell{grid-column:1 / -1; border-left:0; border-top:1px solid var(--rule)} }
-.cell{padding:20px 24px; border-left:1px solid var(--rule)}
-.cell:first-child{border-left:0}
-.cell .big{font-family:"Geist Mono",monospace; font-size:2.35rem; font-weight:500; letter-spacing:-.03em; line-height:1.05; display:block; margin-top:8px}
-.cell .big.da{color:var(--blue-ink)}
-.cell .big.id{color:var(--green)}
-.cell small{display:block; margin-top:8px; color:var(--ink2); font-size:.83rem; line-height:1.45}
-.verdict-cell{background:var(--raise); font-size:.92rem; line-height:1.55}
-.notes{border-top:1px solid var(--rule); background:var(--raise)}
-.notes summary{
-  padding:12px 28px; cursor:pointer; list-style:none;
-  font-family:"Geist Mono",monospace; font-size:.72rem; letter-spacing:.11em;
-  text-transform:uppercase; color:var(--ink2);
+section{padding:84px 0; border-top:1px solid var(--rule)}
+.hero + section{margin-top:76px}
+.sec-head{margin-bottom:38px}
+.sec-head .lede{margin-top:16px}
+
+/* ---------- a market day ---------- */
+.day{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(6,1fr); gap:0 18px; position:relative}
+.day::before{content:""; position:absolute; left:8px; right:8px; top:8px; border-top:1px solid var(--rule)}
+.day li{position:relative; padding-top:30px}
+.day .d{position:absolute; top:0; left:0; width:17px; height:17px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 4px var(--ground)}
+.day .d.opt{background:var(--ground); border:1.5px dashed var(--ink2)}
+.day .d.imb{background:var(--amber)}
+.day .d.score{background:var(--league)}
+.day .t{display:block; font-family:"Geist Mono",monospace; font-size:.72rem; color:var(--ink2); letter-spacing:.02em}
+.day h3{margin-top:6px}
+.day p{margin-top:6px; font-size:.87rem; color:var(--ink2); line-height:1.45}
+.day li.o h3{color:var(--ink2)}
+@media(max-width:860px){
+  .day{grid-template-columns:1fr; gap:0}
+  .day::before{left:8px; right:auto; top:8px; bottom:8px; border-top:0; border-left:1px solid var(--rule)}
+  .day li{padding:0 0 22px 38px}
+  .day h3{margin-top:2px}
 }
-.notes summary::-webkit-details-marker{display:none}
-.notes summary::after{content:" +"; font-weight:500}
-.notes[open] summary::after{content:" \2212"}
-.notes summary:hover{color:var(--ink)}
-.notes summary:focus-visible{outline:2px solid var(--blue); outline-offset:-2px}
-.notes-body{padding:0 28px 20px; display:grid; gap:10px; max-width:76ch}
-.notes-body.wide{max-width:none; padding-left:0; padding-right:0}
-.notes.flat{background:transparent; border-top:1px solid var(--rule)}
-.notes.flat:first-of-type{margin-top:26px}
-.notes.flat summary{padding:14px 0}
-.notes.flat .notes-body{padding-left:0; padding-right:0}
-.notes-body p{font-size:.86rem; line-height:1.55; color:var(--ink2)}
-.notes-body b{color:var(--ink); font-weight:600}
+.locked{margin-top:30px}
 
-.crowd{
-  margin-top:30px; display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:start;
-  background:var(--surface); border:1px solid var(--rule); border-left:2px solid var(--blue);
-  border-radius:3px; padding:24px 26px; box-shadow:var(--shadow)
-}
-.crowd-mark{width:52px; height:52px; border-radius:3px; background:var(--blue-soft); display:grid; place-items:center}
-.crowd-mark svg{width:38px; height:auto; display:block}
-.crowd-mark .back{fill:var(--blue); opacity:.42}
-.crowd-mark .front{fill:var(--blue-ink)}
-.crowd h3{margin-top:5px}
-.crowd .crowd-copy{margin-top:9px; font-size:.92rem; line-height:1.6; color:var(--ink2); max-width:62ch}
-@media(max-width:560px){ .crowd{grid-template-columns:1fr; gap:16px; padding:22px} }
+.settle{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:44px}
+.card{background:var(--surface); border:1px solid var(--rule); border-radius:3px; padding:22px 22px 20px}
+.card .mono{display:block; margin-bottom:8px}
+.card p{margin-top:8px; font-size:.9rem; color:var(--ink2); line-height:1.5}
+.card.b{border-top:2px solid var(--blue)} .card.g{border-top:2px solid var(--league)} .card.a{border-top:2px solid var(--amber)}
+@media(max-width:820px){ .settle{grid-template-columns:1fr} }
 
-section{padding:78px 0; border-top:1px solid var(--rule)}
-.sec-head{margin-bottom:34px}
+details.more{margin-top:30px; border-top:1px solid var(--rule)}
+details.more summary{padding:14px 0; cursor:pointer; list-style:none; font-family:"Geist Mono",monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink2)}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:" +"}
+details.more[open] summary::after{content:" \2212"}
+details.more summary:hover{color:var(--ink)}
+.tablewrap{overflow-x:auto}
+table{width:100%; min-width:560px; border-collapse:collapse; font-size:.88rem}
+th{text-align:left; font-family:"Geist Mono",monospace; font-size:.67rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink2); font-weight:400; border-bottom:1px solid var(--rule); padding:0 14px 9px 0}
+td{border-bottom:1px solid var(--rule); padding:11px 14px 11px 0; vertical-align:top; line-height:1.45; color:var(--ink2)}
+td:first-child{color:var(--ink); font-weight:600; white-space:nowrap}
+td.us{color:var(--ink); background:var(--green-soft); padding-left:12px}
+th.us{color:var(--green); padding-left:12px}
+tr:last-child td{border-bottom:0}
 
-.facts{display:grid; grid-template-columns:repeat(3,1fr); gap:26px}
-@media(max-width:760px){ .facts{grid-template-columns:1fr; gap:22px} }
-.fact hr{border:0; border-top:2px solid var(--rule); margin:0 0 14px}
-.fact .n{font-family:"Geist Mono",monospace; font-size:1.9rem; font-weight:500; letter-spacing:-.02em; color:var(--blue-ink)}
-.fact p{margin-top:8px; font-size:.94rem; color:var(--ink2); line-height:1.55}
+/* ---------- season ---------- */
+.months{display:grid; grid-template-columns:repeat(8,1fr); gap:4px}
+.months span{display:block; text-align:center; padding:13px 0; font-family:"Geist Mono",monospace; font-size:.74rem; letter-spacing:.06em; border-radius:2px; background:var(--raise); color:var(--ink2); border:1px solid var(--rule)}
+.months .test{background:var(--blue); border-color:var(--blue); color:var(--ground)}
+.months .launch{background:var(--amber); border-color:var(--amber); color:var(--ground)}
+.months .round{background:var(--league); border-color:var(--league); color:var(--ground)}
+.months .res{background:var(--ink); border-color:var(--ink); color:var(--ground)}
+.phases{display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:28px}
+.phase i{display:block; width:22px; height:3px; border-radius:2px; margin-bottom:10px}
+.phase p{margin-top:5px; font-size:.88rem; color:var(--ink2); line-height:1.45}
+@media(max-width:760px){ .phases{grid-template-columns:1fr 1fr} .months span{font-size:.64rem; letter-spacing:0} }
 
-.vector{border:1px solid var(--rule); border-radius:3px; background:var(--surface); overflow:hidden}
-.vector-head{
-  display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
-  padding:11px 18px; border-bottom:1px solid var(--rule); background:var(--raise);
-  font-family:"Geist Mono",monospace; font-size:.68rem; letter-spacing:.1em;
-  text-transform:uppercase; color:var(--ink2);
-}
-.vh-key{display:flex; align-items:center; gap:6px}
-.vh-key i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-left:10px}
-.vh-key .k-req{background:var(--blue)}
-.vh-key .k-opt{background:var(--rule)}
-.vector-scroll{overflow-x:auto}
-.vector-grid{
-  display:grid; grid-template-columns:repeat(6, minmax(84px, 1fr)); min-width:560px;
-  font-family:"Geist Mono",monospace; font-size:.82rem; font-variant-numeric:tabular-nums;
-}
-.vc{padding:7px 18px; text-align:right; color:var(--ink2); border-bottom:1px solid var(--rule)}
-.vc.t{text-align:left; color:var(--ink2)}
-.vc.req{color:var(--ink); background:var(--blue-soft)}
-.vc.h{font-size:.68rem; letter-spacing:.07em; text-transform:uppercase; color:var(--ink2); padding-top:11px; padding-bottom:11px}
-.vc.h.req{color:var(--blue-ink)}
-.vc.el{color:var(--rule); padding-top:2px; padding-bottom:2px}
-.vector-grid > .vc:nth-last-child(-n+6){border-bottom:0}
-.vector-cap{padding:12px 18px; font-size:.84rem; color:var(--ink2); background:var(--raise); border-top:1px solid var(--rule)}
+/* ---------- partners ---------- */
+.cats{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+@media(max-width:900px){ .cats{grid-template-columns:1fr 1fr} }
+@media(max-width:600px){ .cats{grid-template-columns:1fr} }
+.cat{background:var(--surface); border:1px solid var(--rule); border-radius:3px; padding:22px; display:flex; flex-direction:column; gap:10px}
+.cat.open{border-color:var(--league); box-shadow:var(--shadow)}
+.cat.taken{background:transparent}
+.cat-top{display:flex; justify-content:space-between; align-items:center; gap:10px}
+.badge{font-family:"Geist Mono",monospace; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; padding:3px 8px; border-radius:2px; white-space:nowrap}
+.badge.taken{color:var(--ink2); background:var(--raise); border:1px solid var(--rule)}
+.badge.open{color:var(--ground); background:var(--league)}
+.cat .who{font-size:.9rem; color:var(--ink2); line-height:1.45}
+.cat ul{list-style:none; padding:0; margin:2px 0 0; display:grid; gap:7px; font-size:.88rem; color:var(--ink2)}
+.cat ul li{padding-left:15px; position:relative; line-height:1.45}
+.cat ul li::before{content:""; position:absolute; left:0; top:.66em; width:6px; height:1.5px; background:var(--league)}
+.cat .ico{width:30px; height:30px; color:var(--ink2)}
+.cat.open .ico{color:var(--league)}
+.ico *{fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
 
-ol.steps{list-style:none; padding:0; margin:0}
-ol.steps li{display:grid; grid-template-columns:58px 1fr; gap:20px; padding:22px 0; border-bottom:1px solid var(--rule)}
-ol.steps li:first-child{border-top:1px solid var(--rule)}
-@media(max-width:600px){ ol.steps li{grid-template-columns:40px 1fr; gap:14px} }
-ol.steps .st{font-family:"Geist Mono",monospace; font-size:.78rem; color:var(--ink2); padding-top:4px}
-ol.steps p{margin-top:6px; color:var(--ink2); font-size:.95rem}
+.every{display:flex; flex-wrap:wrap; gap:8px; margin-top:26px; padding:0; list-style:none}
+.every li{font-size:.86rem; padding:6px 12px; border:1px solid var(--rule); border-radius:20px; color:var(--ink2); background:var(--surface)}
+.every li b{color:var(--ink); font-weight:600}
 
-.tiers{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
-@media(max-width:820px){ .tiers{grid-template-columns:1fr} }
-.tier{background:var(--surface); border:1px solid var(--rule); border-radius:3px; padding:24px 22px; display:flex; flex-direction:column; gap:12px}
-.tier.lead{border-color:var(--blue); box-shadow:var(--shadow)}
-.tier ul{list-style:none; padding:0; margin:0; display:grid; gap:9px; font-size:.9rem; color:var(--ink2)}
-.tier ul li{padding-left:16px; position:relative; line-height:1.5}
-.tier ul li::before{content:""; position:absolute; left:0; top:.62em; width:6px; height:1px; background:var(--blue)}
+.reach{margin-top:56px; display:grid; grid-template-columns:1fr 1.15fr; gap:40px; align-items:start}
+@media(max-width:820px){ .reach{grid-template-columns:1fr; gap:22px} }
+.funnel{display:grid; gap:8px}
+.fr{display:grid; grid-template-columns:150px 1fr; gap:14px; align-items:center}
+.fr span{font-size:.85rem; color:var(--ink2); text-align:right}
+.fr div{background:var(--blue-soft); border-left:3px solid var(--blue); padding:6px 10px; font-family:"Geist Mono",monospace; font-size:.85rem; color:var(--ink); white-space:nowrap}
+.fr.now div{background:var(--green-soft); border-left-color:var(--league)}
+@media(max-width:520px){ .fr{grid-template-columns:110px 1fr} }
 
-
-.signup{background:var(--surface); border:1px solid var(--rule); border-radius:3px; padding:34px 30px; box-shadow:var(--shadow)}
-form{display:grid; gap:14px; margin-top:22px; max-width:520px}
+/* ---------- forms ---------- */
+.panel{background:var(--surface); border:1px solid var(--rule); border-radius:3px; padding:32px 30px; box-shadow:var(--shadow)}
+@media(max-width:520px){ .panel{padding:24px 18px} }
+.split{display:grid; grid-template-columns:1fr 1.1fr; gap:44px; align-items:start}
+@media(max-width:860px){ .split{grid-template-columns:1fr; gap:24px} }
+form{display:grid; gap:14px}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+@media(max-width:560px){ .row2{grid-template-columns:1fr} }
 .field{display:grid; gap:6px}
 label{font-family:"Geist Mono",monospace; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink2)}
-input[type=email], select, textarea{font:inherit; font-size:.95rem; color:var(--ink); background:var(--ground); border:1px solid var(--rule); border-radius:2px; padding:11px 12px; width:100%}
-input[type=email]:focus, select:focus, textarea:focus{outline:2px solid var(--blue); outline-offset:1px; border-color:var(--blue)}
-button{font:inherit; font-size:.93rem; font-weight:500; color:var(--ground); background:var(--ink); border:1px solid var(--ink); border-radius:2px; padding:12px 20px; cursor:pointer; justify-self:start}
-button:hover{opacity:.85}
-button:focus-visible{outline:2px solid var(--blue); outline-offset:3px}
-.note{font-size:.82rem; color:var(--ink2); margin-top:6px; line-height:1.6}
-.note b{color:var(--ink); font-weight:600}
-.done{font-size:.9rem; color:var(--blue-ink); margin-top:10px}
-.steps ul.legs{margin:8px 0 8px; padding:0 0 0 18px; color:var(--ink2); display:block; list-style:disc; border:0}
-.steps ul.legs li{display:list-item; grid-template-columns:none; padding:2px 0; border:0; font-size:.95rem; line-height:1.55}
-.steps ul.legs + p{margin-top:6px}
-.err{font-size:.9rem; color:var(--amber); margin-top:10px}
-.consent{display:flex; gap:10px; align-items:flex-start; font-family:inherit; font-size:.88rem; letter-spacing:0; text-transform:none; color:var(--ink2)}
-.consent input{margin-top:3px; accent-color:var(--ink)}
-textarea{resize:vertical; min-height:84px; line-height:1.45}
 label .opt{text-transform:none; letter-spacing:0}
-.hp{position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden}
+input[type=email], input[type=text], select, textarea{font:inherit; font-size:.95rem; color:var(--ink); background:var(--ground); border:1px solid var(--rule); border-radius:2px; padding:11px 12px; width:100%}
+input:focus, select:focus, textarea:focus{outline:2px solid var(--blue); outline-offset:1px; border-color:var(--blue)}
+textarea{resize:vertical; min-height:88px; line-height:1.45}
+form button{justify-self:start}
 button:disabled{opacity:.5; cursor:default}
-.live-tag{display:flex; align-items:center; gap:8px; margin-bottom:14px; color:var(--green)}
-.live-tag i, .nav-bench i{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px var(--green-soft)}
-.nav-bench i{margin-left:7px; vertical-align:1px}
-.bench-links{display:flex; gap:28px; flex-wrap:wrap; margin-top:34px; font-size:.95rem}
+.consent{display:flex; gap:10px; align-items:flex-start; font-family:inherit; font-size:.86rem; letter-spacing:0; text-transform:none; color:var(--ink2)}
+.consent input{margin-top:3px; accent-color:var(--ink)}
+.hp{position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden}
+.note{font-size:.8rem; color:var(--ink2); margin-top:12px; line-height:1.55}
+.done{font-size:.95rem; color:var(--green); margin-top:4px}
+.err{font-size:.9rem; color:var(--amber); margin-top:10px}
+.contact{margin-top:22px; display:grid; gap:4px; font-size:.9rem}
+.contact b{font-weight:600}
+
+/* ---------- bench ---------- */
+.bench{display:grid; grid-template-columns:1.4fr 1fr; gap:40px; align-items:center}
+@media(max-width:760px){ .bench{grid-template-columns:1fr; gap:20px} }
+.bench-links{display:flex; gap:24px; flex-wrap:wrap; font-size:.95rem}
 .bench-links a{color:var(--ink2); text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:2px}
-.bench-links a.go{color:var(--ink); font-weight:500; border-bottom-color:var(--blue)}
-.bench-links a:hover{color:var(--ink)}
+.bench-links a.go{color:var(--ink); font-weight:600; border-bottom-color:var(--blue)}
 
-footer{border-top:1px solid var(--rule); padding:36px 0 60px; color:var(--ink2); font-size:.85rem}
-.foot{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap}
-
-/* ---------- mechanics document ---------- */
-#page-mechanics{padding-bottom:20px}
-#page-mechanics h1{font-size:clamp(1.7rem,3vw,2.15rem); line-height:1.14; letter-spacing:-.028em}
-#page-mechanics section{padding:0; border-top:0}
-
-.dochead{padding:54px 0 30px; max-width:70ch}
-.docmeta{margin-top:12px; font-family:"Geist Mono",ui-monospace,monospace; font-size:.74rem; letter-spacing:.06em; color:var(--ink2)}
-.abstract{margin-top:22px; font-size:1.02rem; color:var(--ink2); line-height:1.7; padding-top:20px; border-top:1px solid var(--rule)}
-
-#page-mechanics .s{display:grid; grid-template-columns:180px 1fr; gap:0 48px; padding:34px 0; border-top:1px solid var(--rule)}
-.sidehead{font-size:1rem; font-weight:600; letter-spacing:-.012em; line-height:1.35; position:sticky; top:96px; align-self:start}
-.s-body{display:grid; gap:16px; min-width:0}
-.s-body .prose{display:grid; gap:15px}
-.s-body p{max-width:66ch}
-.s-body .vector-cap{max-width:none}
-@media(max-width:860px){
-  #page-mechanics .s{grid-template-columns:1fr; gap:12px; padding:30px 0}
-  .sidehead{position:static; color:var(--ink2); font-family:"Geist Mono",ui-monospace,monospace; font-size:.72rem; letter-spacing:.11em; text-transform:uppercase; font-weight:400}
-}
-
-figure{margin:8px 0 0; padding:0; overflow-x:auto}
-figure svg{width:100%; min-width:600px; height:auto; display:block}
-figcaption{
-  margin-top:14px; padding-top:12px; border-top:1px solid var(--rule);
-  color:var(--ink2); font-size:.84rem; line-height:1.55; max-width:78ch;
-}
-figcaption b{color:var(--ink); font-weight:600}
-.fignum{font-family:"Geist Mono",ui-monospace,monospace; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink2); margin-right:8px; white-space:nowrap}
-
-svg .lab{font-family:"Geist Mono",monospace; font-size:15px; fill:var(--ink2)}
-svg .lab.on{fill:var(--ink)}
-svg .lab.g{fill:var(--green)}
-svg .lab.a{fill:var(--amber)}
-svg .lab.b{fill:var(--blue-ink)}
-svg .tiny{font-family:"Geist Mono",monospace; font-size:12.5px; fill:var(--ink2); letter-spacing:.04em}
-svg .axis{stroke:var(--rule); stroke-width:1}
-svg .uband{fill:var(--blue); opacity:.15}
-svg .pos{stroke:var(--ink); stroke-width:2.6; fill:none; stroke-linejoin:round}
-svg .real{stroke:var(--ink); stroke-width:1.2; stroke-dasharray:2 4; opacity:.7}
-svg .gline{stroke:var(--rule); stroke-width:1; stroke-dasharray:3 4}
-svg .barB{fill:var(--blue)}
-svg .barG{fill:var(--green)}
-svg .barA{fill:var(--amber)}
-svg .barI{fill:var(--ink)}
-svg .ghost{fill:none; stroke:var(--ink2); stroke-width:1.3; stroke-dasharray:5 4}
-svg .box{fill:var(--raise); stroke:var(--rule); stroke-width:1.2}
-svg .boxq{fill:var(--blue-soft); stroke:var(--blue); stroke-width:1.2}
-svg .flow{stroke:var(--ink2); stroke-width:1.4; fill:none}
-
-.rulebox{margin-top:4px; border-top:1px solid var(--rule)}
-.leg{display:grid; grid-template-columns:112px 1fr; gap:0 24px; padding:15px 0; border-bottom:1px solid var(--rule)}
-.leg .tag{font-family:"Geist Mono",monospace; font-size:.71rem; letter-spacing:.1em; text-transform:uppercase; padding-top:4px}
-.leg .tag.b{color:var(--blue-ink)} .leg .tag.g{color:var(--green)} .leg .tag.a{color:var(--amber)}
-.leg .f{font-family:"Geist Mono",monospace; font-size:.88rem; color:var(--ink); letter-spacing:-.01em}
-.leg .n{color:var(--ink2); font-size:.87rem; margin-top:6px; line-height:1.55; max-width:62ch}
-@media(max-width:640px){ .leg{grid-template-columns:1fr; gap:8px} }
-
-table{width:100%; border-collapse:collapse; margin-top:6px; font-size:.89rem}
-caption{text-align:left; color:var(--ink2); font-size:.84rem; padding-bottom:12px}
-th{text-align:left; font-family:"Geist Mono",monospace; font-size:.67rem; letter-spacing:.11em; text-transform:uppercase; color:var(--ink2); font-weight:400; border-bottom:1px solid var(--rule); padding:0 16px 9px 0}
-td{border-bottom:1px solid var(--rule); padding:11px 16px 11px 0; vertical-align:top; line-height:1.5}
-td:first-child{font-weight:600; white-space:nowrap}
-td.v{font-family:"Geist Mono",monospace; font-size:.83rem; font-variant-numeric:tabular-nums; color:var(--blue-ink); white-space:nowrap}
-tr:last-child td{border-bottom:0}
-.tablewrap{overflow-x:auto}
+footer{border-top:1px solid var(--rule); padding:34px 0 56px; color:var(--ink2); font-size:.85rem}
+.foot{display:flex; justify-content:space-between; gap:18px 28px; flex-wrap:wrap; align-items:center}
+.foot .word{font-size:1.15rem}
 
 @media (prefers-reduced-motion:reduce){ *{animation:none !important; transition:none !important} }
 </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="podium" viewBox="0 0 52 52"><g transform="skewX(-12) translate(9 0)"><rect class="m-ink" x="2" y="22" width="13" height="21" rx="2"/><rect class="m-win" x="17" y="9" width="13" height="34" rx="2"/><rect class="m-ink" x="32" y="29" width="13" height="14" rx="2"/></g></symbol>
+</svg>
 
 <header class="top">
   <div class="wrap top-in">
-    <a href="#/" class="mark">Foretec</a>
-    <nav class="top-nav">
-      <a href="#gap" class="hide-sm nav-home">The gap</a>
-      <a href="#how" class="hide-sm nav-home">How it works</a>
-      <a href="#/mechanics" class="hide-sm" id="navMech">Mechanics</a>
-      <a href="https://energybench.foretec.co" class="hide-sm nav-bench">Energy Bench<i aria-hidden="true"></i></a>
-      <a href="#sponsor" class="cta">Sponsor an edition</a>
+    <a href="#top" class="logo" aria-label="EnergyLeague"><svg><use href="#podium"/></svg><span class="word">Energy<em>League</em></span></a>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#how" class="hide-sm">How it works</a>
+      <a href="#season" class="hide-sm">Season</a>
+      <a href="#join" class="hide-sm">Compete</a>
+      <a href="#partners" class="cta">Partners</a>
     </nav>
   </div>
 </header>
 
-<div id="page-home">
-<main>
+<main id="top">
 <div class="wrap hero">
-  <h1>Every desk wants a proven track record. There is nowhere to build one.</h1>
-  <p class="lede">Foretec runs live competitions on real European electricity market data. Participants forecast, bid across day-ahead and intraday, and carry the imbalance. Every entry is scored on the money it would actually have made.</p>
+  <h1>A live AI trading competition on European power markets</h1>
+  <p class="lede">Teams and their AI agents bid day-ahead, trade intraday and carry the imbalance, settled at real market prices. Ranked on the money they would have made.</p>
 
-  <div class="strip">
-    <div class="bars" id="bars" aria-hidden="true"></div>
-    <p class="mono strip-cap">96 settlement periods &middot; one day of imbalance prices</p>
+  <div class="stats">
+    <div class="stat"><b>Apr&ndash;Jun 2027</b><span>Three prized monthly rounds on live market data</span></div>
+    <div class="stat"><b>&euro;20k+</b><span>Prize pool, anchored by a major European utility</span></div>
+    <div class="stat"><b>40+</b><span>Teams on the waiting list before any announcement</span></div>
   </div>
 
-  <div class="demo">
-    <div class="demo-head">
-      <h3>You run a wind farm. How much of its output do you sell day-ahead?</h3>
-    <div class="assets">
-      <div class="asset">
-        <svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true">
-          <path class="ico" d="M16 15 V4 M14.7 16.9 L5.2 22.4 M18.3 16.9 L27.8 22.4"/>
-          <circle class="ico solid" cx="16.5" cy="15.6" r="2.1"/>
-          <path class="ico" d="M15.2 17.6 L13.6 35 h5.8 L17.8 17.6"/>
-          <path class="ico" d="M11.6 35 H22.4"/>
-        </svg>
-        <div>
-          <b>Your renewable asset</b>
-          <span>the output you forecast and sell</span>
-        </div>
-      </div>
+  <div class="strip"><div class="bars" id="bars" aria-hidden="true"></div></div>
 
-      <div class="asset">
-        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
-          <rect class="ico" x="4.5" y="12.5" width="27" height="15" rx="2.5"/>
-          <path class="ico" d="M31.5 17.5 h3.5 v5 h-3.5"/>
-          <path class="ico" d="M9.5 12.5 V9 M26.5 12.5 V9"/>
-          <path class="spark" d="M19.6 15.4 L14.6 21.3 h3.6 l-1.4 4.6 5.2 -6.1 h-3.8 z"/>
-        </svg>
-        <div>
-          <b>Storage</b>
-          <span>optional, an extra column in the submission</span>
-        </div>
-      </div>
-
-      <div class="asset">
-        <svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true">
-          <path class="ico" d="M17 36 C 10 27, 7 21.5, 7 16 a10 10 0 0 1 20 0 c0 5.5 -3 11 -10 20 z"/>
-          <circle class="ico" cx="17" cy="16" r="3.6"/>
-        </svg>
-        <div>
-          <b>Any European zone</b>
-          <span>market and assets set by the edition&rsquo;s sponsor</span>
-        </div>
-      </div>
-    </div>
-    </div>
-
-    <div class="chart-box">
-      <svg class="chart" id="chart" viewBox="0 0 900 380" role="img"
-           aria-label="Share of perfect-foresight revenue captured, against the forecast percentile committed day-ahead"></svg>
-      <p class="legend">
-        <i class="s-da"></i>where you end up, day-ahead only
-        <i class="s-id"></i>where you could end up if you also trade intraday
-      </p>
-    </div>
-
-    <div class="slider-row">
-      <label for="q">Committed percentile of your day-ahead forecast</label>
-      <input type="range" id="q" min="1" max="99" value="50">
-    </div>
-
-    <div class="panel">
-      <div class="cell">
-        <span class="mono">Day-ahead only &middot; <b id="commit" class="num">&ndash;</b></span>
-        <span class="big da" id="pctDA">&ndash;</span>
-      </div>
-      <div class="cell">
-        <span class="mono">Recoverable in intraday</span>
-        <span class="big id" id="pctID">&ndash;</span>
-      </div>
-      <div class="cell verdict-cell" id="verdict">Drag across the chart.</div>
-    </div>
-
-    <details class="notes">
-      <summary>How this is scored</summary>
-      <div class="notes-body">
-        <p>Sell more than you generate and you buy the shortfall back at the imbalance price; sell less and the surplus settles cheap. The optimal commitment therefore sits below your median forecast. The shaded area is what a second trade in intraday could still recover once the forecast has sharpened. It widens as your day-ahead commitment gets worse, because there is more error left to correct.</p>
-        <p><b>100% = selling actual generation at the day-ahead price.</b> Day-ahead &euro;80/MWh, intraday &euro;72 sell / &euro;90 buy, imbalance &euro;108 short / &euro;58 long with occasional spikes. Forecast median 55.5&nbsp;% of capacity. Illustrative conditions, not a specific market or trading day.</p><p>The demo assumes a <b>well-calibrated</b> forecast and a <b>known</b> price asymmetry, so it isolates the commitment decision from the forecasting problem. A real edition is harder: participants supply the distribution as well as the position, and nobody knows in advance which way the system will be short.</p>
-      </div>
-    </details>
+  <div class="actions">
+    <a href="#partners" class="btn">Become a partner</a>
+    <a href="#join" class="btn ghost">Join the waiting list</a>
   </div>
 </div>
 
-<section id="gap">
+<section id="how">
   <div class="wrap">
-    <div class="sec-head measure">
-      <h2>The same shortlist circulates, and the evidence arrives after the hire.</h2>
+    <div class="sec-head">
+      <h2>Every market day is played live, from day-ahead bid to imbalance</h2>
     </div>
-    <div class="facts">
-      <div class="fact">
-        <hr>
-        <div class="n">&euro;20&ndash;37k</div>
-        <p>Typical agency fee for one quantitative hire in European power trading, at 15&ndash;25&nbsp;% of first-year salary, for a candidate whose models nobody has measured.</p>
-      </div>
-      <div class="fact">
-        <hr>
-        <div class="n">&euro;7k / month</div>
-        <p>What a European transmission system operator already pays forecasters, per market, ranked on accuracy alone. Crowdsourced forecasting is operational, not hypothetical.</p>
-      </div>
-      <div class="fact">
-        <hr>
-        <div class="n">None</div>
-        <p>There is no recurring, multi-sponsor venue dedicated to European energy trading talent. Firms run their own, occasionally, behind closed doors.</p>
-      </div>
+    <ol class="day">
+      <li class="o"><i class="d opt"></i><span class="t">optional</span><h3>Futures</h3><p>Front days and weeks, marked to market.</p></li>
+      <li><i class="d"></i><span class="t">before 12:00 D&minus;1</span><h3>Submit</h3><p>Forecast and day-ahead position, by API or agent.</p></li>
+      <li><i class="d"></i><span class="t">12:00 D&minus;1</span><h3>Day-ahead</h3><p>Settled at the real clearing price.</p></li>
+      <li><i class="d"></i><span class="t">D&minus;1 &rarr; gate</span><h3>Intraday</h3><p>Auctions, then continuous trades at the next 5-minute VWAP.</p></li>
+      <li><i class="d imb"></i><span class="t">delivery</span><h3>Imbalance</h3><p>What is left settles at the imbalance price, own impact included.</p></li>
+      <li><i class="d score"></i><span class="t">T+2</span><h3>Score</h3><p>Published to the leaderboard. Never revised.</p></li>
+    </ol>
+    <p class="mono locked">Every submission is timestamped and locked server-side</p>
+
+    <div class="settle">
+      <div class="card b"><span class="mono">Day-ahead</span><h3>Clearing price</h3><p>Price taker at the real auction result, as a small desk would be.</p></div>
+      <div class="card g"><span class="mono">Intraday</span><h3>Next-window VWAP</h3><p>Filled at the volume-weighted price of real trades in the next 5 minutes, capped by volume.</p></div>
+      <div class="card a"><span class="mono">Imbalance</span><h3>Bid-ladder impact</h3><p>Your own imbalance moves the price up the real aFRR/mFRR bid ladder, per quarter-hour.</p></div>
     </div>
-    <p class="lede measure" style="margin-top:38px">Every job advert in this market asks for a proven track record, and there is no venue in which anyone can build one. Foretec is that venue: neutral, recurring, and open to the whole market rather than to one employer.</p>
+
+    <details class="more">
+      <summary>Why live beats a backtest</summary>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th></th><th>Backtest</th><th>HEFTcom 2024</th><th class="us">EnergyLeague</th></tr></thead>
+          <tbody>
+            <tr><td>Future leakage</td><td>Hard to rule out</td><td>None: live daily submissions</td><td class="us">None: locked before each gate</td></tr>
+            <tr><td>Markets</td><td>Day-ahead, often intraday at an index</td><td>Day-ahead and imbalance</td><td class="us">Day-ahead, intraday and imbalance</td></tr>
+            <tr><td>Intraday fills</td><td>Average index, liquidity assumed</td><td>Not included</td><td class="us">Next 5-minute VWAP of real trades</td></tr>
+            <tr><td>Imbalance impact</td><td>Usually none</td><td>Fixed linear slope</td><td class="us">Rebuilt from the real bid ladder</td></tr>
+            <tr><td>Track record</td><td>Self-reported</td><td>Public, three months</td><td class="us">Public, live, year-round</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin:14px 0 6px">Mechanics developed with input from Prof. Jethro Browell, HEFTcom organiser.</p>
+    </details>
   </div>
 </section>
 
-<section id="how">
+<section id="season">
   <div class="wrap">
-    <div class="sec-head measure"><h2>How an edition works</h2></div>
-    <ol class="steps">
-      <li>
-        <div class="st">01</div>
-        <div>
-          <h3>Join and warm up</h3>
-          <p>Entry is open all year. New participants start with a warm-up month on live data: the same gates and settlement, but no prizes. There is no qualifying round on historical data, because every score on Foretec comes from forecasts committed before the outcome was known. We publish the settled data series, a baseline model and tutorials, and <a href="https://energybench.foretec.co">Energy Bench</a> gives everyone strong open forecasts to build on.</p>
-        </div>
-      </li>
-      <li>
-        <div class="st">02</div>
-        <div>
-          <h3>Commit, every day</h3>
-          <p>Before each gate, submit a probabilistic forecast and a position, then revise it intraday. Every submission is timestamped and locked on our server before the market it targets closes. Nothing can be changed or resubmitted after the fact.</p>
-        </div>
-      </li>
-      <li>
-        <div class="st">03</div>
-        <div>
-          <h3>Settle against the real market</h3>
-          <p>Positions settle against real market outcomes:</p>
-          <ul class="legs">
-            <li>Day-ahead at the published clearing price.</li>
-            <li>Intraday against real exchange prices.</li>
-            <li>Any remaining imbalance at the imbalance price, including the effect your own imbalance would have had on it.</li>
-          </ul>
-          <p>Your score is the share of perfect-foresight revenue you capture.</p>
-        </div>
-      </li>
-      <li>
-        <div class="st">04</div>
-        <div>
-          <h3>Monthly awards, annual title, meet the top</h3>
-          <p>Each month has its own leaderboard and award. The annual table decides the main prize, so one lucky month or one season does not decide the winner. Sponsors see the ranked pool throughout the year and can contact anyone. Participants compete under pseudonyms and choose when to reveal who they are.</p>
-        </div>
-      </li>
-    </ol>
-    <details class="notes flat" open>
-      <summary>What a submission looks like</summary>
-      <div class="notes-body wide">
-        <div class="vector">
-          <div class="vector-head">
-            <span>submission &middot; edition 01 &middot; gate DAY-AHEAD</span>
-            <span class="vh-key"><i class="k-req"></i>required <i class="k-opt"></i>optional</span>
-          </div>
-          <div class="vector-scroll">
-            <div class="vector-grid">
-              <span class="vc h t">period</span>
-              <span class="vc h req">position_mw</span>
-              <span class="vc h">battery_mw</span>
-              <span class="vc h">p10</span>
-              <span class="vc h">p50</span>
-              <span class="vc h">p90</span>
-              <span class="vc t">00:00</span><span class="vc req">41.5</span><span class="vc">&minus;2.0</span><span class="vc">28.3</span><span class="vc">43.1</span><span class="vc">61.0</span><span class="vc t">00:15</span><span class="vc req">43.0</span><span class="vc">&minus;2.0</span><span class="vc">29.6</span><span class="vc">44.7</span><span class="vc">62.8</span><span class="vc t">00:30</span><span class="vc req">44.2</span><span class="vc">0.0</span><span class="vc">30.9</span><span class="vc">46.0</span><span class="vc">64.1</span><span class="vc t">00:45</span><span class="vc req">45.1</span><span class="vc">+3.5</span><span class="vc">31.4</span><span class="vc">47.2</span><span class="vc">65.7</span><span class="vc t">01:00</span><span class="vc req">46.8</span><span class="vc">+3.5</span><span class="vc">32.7</span><span class="vc">48.9</span><span class="vc">67.2</span>
-              <span class="vc t el">&vellip;</span><span class="vc req el">&vellip;</span><span class="vc el">&vellip;</span>
-              <span class="vc el">&vellip;</span><span class="vc el">&vellip;</span><span class="vc el">&vellip;</span>
-              <span class="vc t">23:45</span><span class="vc req">38.6</span><span class="vc">+1.0</span>
-              <span class="vc">25.2</span><span class="vc">40.3</span><span class="vc">57.9</span>
-            </div>
-          </div>
-          <p class="vector-cap">96 periods, one row each. A single column of positions is a valid entry; the optional columns are where the edition is won.</p>
-        </div>
+    <div class="sec-head">
+      <h2>Invite-only test, public launch, three prized rounds</h2>
+    </div>
+    <div class="months" aria-hidden="true">
+      <span class="test">FEB</span><span class="launch">MAR</span><span class="round">APR</span><span class="round">MAY</span><span class="round">JUN</span><span>JUL</span><span>AUG</span><span class="res">SEP</span>
+    </div>
+    <div class="phases">
+      <div class="phase"><i style="background:var(--blue)"></i><h3>February</h3><p>Invite-only test. Each team can invite others.</p></div>
+      <div class="phase"><i style="background:var(--amber)"></i><h3>March</h3><p>Public launch and open playground, possibly April.</p></div>
+      <div class="phase"><i style="background:var(--league)"></i><h3>April&ndash;June</h3><p>Three prized monthly rounds, winners announced each month.</p></div>
+      <div class="phase"><i style="background:var(--ink)"></i><h3>September</h3><p>Results at IEEE PowerTech, Bruges, and EEM, Dresden.</p></div>
+    </div>
+  </div>
+</section>
 
+<section id="partners">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>One partner per category</h2>
+      <p class="lede">Like the official partners of a World Cup or a Formula One season, each category has a single partner, named across the whole season. Two are taken. Data, tech and media are open for bids.</p>
+    </div>
+
+    <div class="cats">
+      <div class="cat taken">
+        <div class="cat-top"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27h24M7 27V14l6-4v17M13 27V7l12 6v14M17 13h4M17 17h4M17 21h4"/></svg><span class="badge taken">Secured</span></div>
+        <h3>Anchor partner</h3>
+        <p class="who">A utility trading desk. Funds the prize pool.</p>
       </div>
-    </details>
-    <p class="note" style="margin-top:26px"><a href="#/mechanics">Read the full mechanics</a>: gates, settlement formulas, the price-impact model, what the platform publishes and the edition calendar.</p>
-    <div class="crowd">
-      <div class="crowd-mark">
-        <svg viewBox="0 8 40 27" role="img" aria-label="A crowd of participants">
-          <g class="back">
-            <circle cx="6" cy="13" r="3"/>
-            <path d="M0.9 22 A5.1 5.1 0 0 1 11.1 22 Z"/>
-            <circle cx="20" cy="13" r="3"/>
-            <path d="M14.9 22 A5.1 5.1 0 0 1 25.1 22 Z"/>
-            <circle cx="34" cy="13" r="3"/>
-            <path d="M28.9 22 A5.1 5.1 0 0 1 39.1 22 Z"/>
-          </g>
-          <g class="front">
-            <circle cx="13" cy="21" r="4"/>
-            <path d="M6.6 33 A6.4 6.4 0 0 1 19.4 33 Z"/>
-            <circle cx="27" cy="21" r="4"/>
-            <path d="M20.6 33 A6.4 6.4 0 0 1 33.4 33 Z"/>
-          </g>
-        </svg>
+      <div class="cat taken">
+        <div class="cat-top"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24l7-8 5 4 8-10M19 10h5v5M4 28h24"/></svg><span class="badge taken">Secured</span></div>
+        <h3>Exchange partner</h3>
+        <p class="who">A European power exchange. Market data, events and awards.</p>
       </div>
+      <div class="cat open">
+        <div class="cat-top"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="8" rx="10" ry="3.5"/><path d="M6 8v8c0 1.9 4.5 3.5 10 3.5S26 17.9 26 16V8M6 16v8c0 1.9 4.5 3.5 10 3.5S26 25.9 26 24v-8"/></svg><span class="badge open">Open</span></div>
+        <h3>Data partner</h3>
+        <p class="who">Weather, market data or forecast vendors.</p>
+        <ul>
+          <li>Default data supplier, in every starter kit</li>
+          <li>A data channel on the League&rsquo;s Discord</li>
+          <li>&ldquo;Built on&rdquo; tag on the leaderboard</li>
+        </ul>
+      </div>
+      <div class="cat open">
+        <div class="cat-top"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="8" width="16" height="16" rx="2"/><rect x="12.5" y="12.5" width="7" height="7" rx="1"/><path d="M12 4v4M16 4v4M20 4v4M12 24v4M16 24v4M20 24v4M4 12h4M4 16h4M4 20h4M24 12h4M24 16h4M24 20h4"/></svg><span class="badge open">Open</span></div>
+        <h3>Tech partner</h3>
+        <p class="who">Compute, cloud, agent workflows or foundation models.</p>
+        <ul>
+          <li>A prize category of your own</li>
+          <li>Compute, model or agent credits for teams</li>
+          <li>&ldquo;Built on&rdquo; tag on the leaderboard</li>
+        </ul>
+      </div>
+      <div class="cat open">
+        <div class="cat-top"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="4" width="8" height="15" rx="4"/><path d="M7 15a9 9 0 0 0 18 0M16 24v4M11 28h10"/></svg><span class="badge open">Open</span></div>
+        <h3>Media partner</h3>
+        <p class="who">An energy podcast or newsletter.</p>
+        <ul>
+          <li>Launch and results episodes</li>
+          <li>Interviews with the monthly winners</li>
+        </ul>
+      </div>
+      <div class="cat" style="justify-content:center; background:transparent; border-style:dashed">
+        <h3>Every partner</h3>
+        <ul>
+          <li>Named at launch and in monthly winner posts</li>
+          <li>Logo on the site, leaderboard and Discord</li>
+          <li>Credited in the results at PowerTech and EEM</li>
+          <li>Cross-posted by all partners</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reach">
       <div>
-        <p class="mono">The aggregate</p>
-        <h3>The crowd competes too</h3>
-        <p class="crowd-copy">Every submission is aggregated into a single meta-forecast that enters the leaderboard under its own name, scored on both tracks like any other participant.</p>
+        <h3>Who you reach</h3>
+        <p class="small" style="margin-top:8px; max-width:46ch">Quants, data scientists, students and energy startups, building and running trading bots on your stack, in public.</p>
+        <p class="small" style="margin-top:10px">Pilot targets over the first three months; estimates, not commitments.</p>
       </div>
+      <div class="funnel">
+        <div class="fr"><span>Seen</span><div style="width:100%">60,000&ndash;120,000</div></div>
+        <div class="fr"><span>Site visits</span><div style="width:78%">5,000&ndash;10,000</div></div>
+        <div class="fr"><span>Registrations</span><div style="width:58%">400&ndash;800</div></div>
+        <div class="fr"><span>Active teams</span><div style="width:46%">200&ndash;400</div></div>
+        <div class="fr now"><span>Waiting list today</span><div style="width:22%">40+</div></div>
+      </div>
+    </div>
+
+    <div class="panel split" id="bid" style="margin-top:56px">
+      <div>
+        <h2>Make a bid</h2>
+        <p class="lede" style="margin-top:14px; font-size:1rem">Tell us which category and what you would bring: prize money, credits, data or coverage. Introductions are welcome too.</p>
+        <div class="contact">
+          <span><b>Evgenii Genov</b> &middot; <a href="mailto:evgeny@foretec.be">evgeny@foretec.be</a></span>
+          <span><b>Ander Martinez Alonso</b> &middot; VUB</span>
+        </div>
+      </div>
+      <form id="bidform" novalidate>
+        <div class="row2">
+          <div class="field"><label for="b-cat">Category</label>
+            <select id="b-cat" name="category">
+              <option>Data partner</option>
+              <option>Tech partner</option>
+              <option>Media partner</option>
+              <option>Something else</option>
+            </select></div>
+          <div class="field"><label for="b-org">Organisation</label>
+            <input type="text" id="b-org" name="org" maxlength="120" autocomplete="organization" placeholder="Company"></div>
+        </div>
+        <div class="field"><label for="b-email">Email</label>
+          <input type="email" id="b-email" name="email" maxlength="254" required autocomplete="email" placeholder="you@company.com"></div>
+        <div class="field"><label for="b-msg">Your bid <span class="opt">(optional)</span></label>
+          <textarea id="b-msg" name="message" rows="3" maxlength="900" placeholder="What you would bring, and what you would like in return"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="b-website">Leave this empty</label><input type="text" id="b-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="consent"><input type="checkbox" id="b-consent" required> Contact me about partnering with EnergyLeague.</label>
+        <button type="submit" class="btn">Send bid</button>
+        <p class="done" hidden>Thank you. We will be in touch.</p>
+        <p class="err" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="panel split">
+      <div>
+        <h2>Compete in the League</h2>
+        <p class="lede" style="margin-top:14px; font-size:1rem">Join the waiting list for an invitation to the February test. At most one email a month.</p>
+      </div>
+      <form id="joinform" novalidate>
+        <div class="row2">
+          <div class="field"><label for="j-email">Email</label>
+            <input type="email" id="j-email" name="email" maxlength="254" required autocomplete="email" placeholder="you@example.com"></div>
+          <div class="field"><label for="j-role">I am</label>
+            <select id="j-role" name="role">
+              <option value="participant">a potential participant</option>
+              <option value="researcher">a researcher</option>
+              <option value="curious">just curious</option>
+            </select></div>
+        </div>
+        <div class="field"><label for="j-msg">Message <span class="opt">(optional)</span></label>
+          <textarea id="j-msg" name="message" rows="2" maxlength="1000" placeholder="Your team, your stack, a question"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="j-website">Leave this empty</label><input type="text" id="j-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="consent"><input type="checkbox" id="j-consent" required> Email me about EnergyLeague. I can unsubscribe at any time.</label>
+        <button type="submit" class="btn">Join the waiting list</button>
+        <p class="done" hidden>Thank you, you are on the list.</p>
+        <p class="err" hidden></p>
+        <p class="note">Stored on our own EU server, used only for this, deleted on request.</p>
+      </form>
     </div>
   </div>
 </section>
 
 <section id="bench">
-  <div class="wrap">
-    <div class="sec-head measure">
-      <p class="mono live-tag"><i aria-hidden="true"></i>Live now</p>
-      <h2>The forecasting half is already running, in public.</h2>
-      <p class="lede" style="margin-top:18px">Energy Bench forecasts European power markets every day before the day-ahead gate. Every model gets the same frozen public inputs, and every forecast is scored against the grid operators&rsquo; actuals.</p>
+  <div class="wrap bench">
+    <div>
+      <p class="mono" style="color:var(--green)">Live now<i class="dot"></i></p>
+      <h2 style="margin-top:10px">EnergyBench, the forecasting half, runs every day</h2>
+      <p class="lede" style="margin-top:14px; font-size:1rem">Our sister project: 38+ forecasting models, from time-series foundation models to the grid operators&rsquo; own, locked before the day-ahead gate and scored in public.</p>
     </div>
-    <div class="facts">
-      <div class="fact">
-        <hr>
-        <div class="n">Dozens</div>
-        <p>of forecasting models: time-series foundation models, gradient boosting, and the grid operators&rsquo; own forecasts.</p>
-      </div>
-      <div class="fact">
-        <hr>
-        <div class="n">4 targets</div>
-        <p>Price, wind, solar and load across multiple European bidding zones, every quarter-hour.</p>
-      </div>
-      <div class="fact">
-        <hr>
-        <div class="n">Daily</div>
-        <p>Locked before the 12:00 gate since 2 October 2026. Every forecast and score is open data.</p>
-      </div>
-    </div>
-    <p class="bench-links"><a href="https://energybench.foretec.co" class="go">See the leaderboard &rarr;</a><a href="https://doi.org/10.57967/hf/11052">Open dataset &rarr;</a></p>
-  </div>
-</section>
-
-<section id="sponsor">
-  <div class="wrap">
-    <div class="sec-head measure">
-      <h2>A standing benchmark on your market, and the people who top it.</h2>
-      <p class="lede" style="margin-top:18px">You choose the problem: the bidding zone, the asset mix, the products. Several hundred modellers work on it all year, in public, scored on realised money. You keep the aggregate, the leaderboard, and first access to whoever is at the top of it.</p>
-    </div>
-    <div class="tiers">
-      <div class="tier lead">
-        <p class="mono">Anchor partner &middot; one per edition</p>
-        <h3>Set the problem</h3>
-        <ul>
-          <li>Choose the target market: bidding zone, asset mix and which products are traded</li>
-          <li>Seat on the edition&rsquo;s advisory board, chairing the rules and scoring decisions</li>
-          <li>Platform access to the individual and collaborative input of the top ten, period by period</li>
-          <li>Exclusive first window on the ranked pool, ahead of every other sponsor</li>
-          <li>Title branding on the edition</li>
-        </ul>
-      </div>
-      <div class="tier">
-        <p class="mono">Recruiting partner</p>
-        <h3>Meet the board</h3>
-        <ul>
-          <li>Seat on the edition&rsquo;s advisory board</li>
-          <li>Platform access to the individual and collaborative input of every participant above baseline</li>
-          <li>Full leaderboard access once the anchor window closes</li>
-          <li>Opt-in profiles and introductions</li>
-          <li>Presence on the leaderboard and in participant mailings</li>
-        </ul>
-      </div>
-      <div class="tier">
-        <p class="mono">Ecosystem partner</p>
-        <h3>Reach the field</h3>
-        <ul>
-          <li>Opt-in profile pool excluding the finalists</li>
-          <li>Visibility with several hundred quantitative modellers</li>
-          <li>Distribute API credits, data trials or tooling to participants</li>
-        </ul>
-      </div>
-    </div>
-    <details class="notes flat">
-      <summary>What sponsors see, and what they don't</summary>
-      <div class="notes-body">
-        <p><b>Participants keep their code.</b> Sponsors work with what is submitted to the platform: individual input, participant by participant, and the collaborative input aggregated from it. Never the models behind either. That is what makes strong people willing to enter, and it is the more useful material anyway.</p>
-        <p style="margin-top:12px"><b>The advisory board runs for one edition.</b> Anchor and recruiting partners each hold a seat; the anchor partner chairs it. It meets before the first live month and at each scoring milestone, and it decides rules, gates and scoring for that edition only. It sees nothing the tier does not already grant, and never the identity of a participant who has not revealed themselves.</p>
-        <p style="margin-top:12px">Packages are priced per edition against what a single unverified hire costs today. Ask and we will send the numbers.</p>
-      </div>
-    </details>
-  </div>
-</section>
-
-<section id="updates">
-  <div class="wrap">
-    <div class="signup">
-      <h2 style="max-width:24ch">Find out when the first edition opens.</h2>
-      <p class="lede" style="margin-top:14px; max-width:52ch">Occasional updates on dates, the edition spec, sponsorship and results. No more than one email a month, and nothing else ever.</p>
-      <form id="signup" novalidate>
-        <div class="field">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" required placeholder="you@company.com" autocomplete="email">
-        </div>
-        <div class="field">
-          <label for="role">I am</label>
-          <select id="role" name="role">
-            <option value="sponsor">a potential sponsor</option>
-            <option value="participant">a potential participant</option>
-            <option value="researcher">a researcher</option>
-            <option value="curious">just curious</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="message">Message <span class="opt">(optional)</span></label>
-          <textarea id="message" name="message" rows="3" maxlength="1000" placeholder="Anything you would like us to know: the market or asset you care about, how you would like to take part, a question"></textarea>
-        </div>
-        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
-        <label class="consent"><input type="checkbox" id="consent" name="consent" required> Email me about Foretec editions. I can unsubscribe at any time.</label>
-        <button type="submit">Request updates</button>
-      </form>
-      <p class="note" id="note">Stored on our own server in the EU, used only for these updates, never shared, and deleted when you ask.</p>
-      <p class="done" id="done" hidden>Thank you, you are on the list.</p>
-      <p class="err" id="err" hidden></p>
-    </div>
+    <p class="bench-links"><a href="https://energybench.foretec.co" class="go">Leaderboard &rarr;</a><a href="https://doi.org/10.57967/hf/11052">Open dataset &rarr;</a></p>
   </div>
 </section>
 </main>
-</div>
-
-<div id="page-mechanics" hidden>
-<main class="wrap">
-  <div class="dochead">
-    <h1>How an edition is scored</h1>
-    <p class="docmeta">Foretec &middot; edition one &middot; draft for discussion, October 2026</p>
-    <p class="abstract">A participant holds a notional share of a bidding zone&rsquo;s renewable output and, in an edition that enables it, co-located storage. The edition&rsquo;s anchor partner chooses the zone and the asset mix. They commit a position ahead of delivery, revise it once as the forecast sharpens, and carry whatever is left as imbalance. The score is the share of perfect-foresight revenue captured. Everything settles against published prices; the only modelled quantity is what a participant's own volume would have done to the imbalance price, estimated from the activated balancing bids. Each choice below trades realism against the size of the field it admits.</p>
-  </div>
-
-  <section class="s">
-    <h2 class="sidehead">The loop</h2>
-    <div class="s-body">
-    <figure>
-      <svg viewBox="0 0 900 350" role="img" aria-label="Timeline of one delivery day: participants source their own inputs and return one file at each of the two gates, while the platform publishes the scoring record and, at T plus two, the scores">
-        <defs>
-          <marker id="arL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="var(--ink2)"/>
-          </marker>
-        </defs>
-
-        <line class="gline" x1="340" y1="18" x2="340" y2="312"/>
-        <line class="gline" x1="610" y1="18" x2="610" y2="312"/>
-
-        <line class="axis" x1="20" y1="166" x2="885" y2="166"/>
-        <circle cx="340" cy="166" r="5" class="barB"/>
-        <circle cx="610" cy="166" r="5" class="barB"/>
-        <circle cx="700" cy="166" r="5" fill="var(--surface)" stroke="var(--ink2)" stroke-width="1.4"/>
-        <text class="tiny" x="700" y="192" text-anchor="middle">delivery</text>
-
-        <text class="tiny" x="10" y="16">PLATFORM</text>
-        <text class="tiny" x="10" y="344">PARTICIPANT</text>
-
-        <rect class="box" x="55" y="28" width="190" height="76" rx="2"/>
-        <text class="tiny" x="69" y="50">DAILY, LAGGED</text>
-        <text class="lab on" x="69" y="74">scoring record</text>
-        <text class="tiny" x="69" y="93">prices and output</text>
-        <path class="flow" d="M150 104 V156" marker-end="url(#arL)"/>
-
-        <rect class="box" x="375" y="28" width="190" height="76" rx="2"/>
-        <text class="tiny" x="389" y="50">AFTER THE GATE</text>
-        <text class="lab on" x="389" y="74">day-ahead result</text>
-        <text class="tiny" x="389" y="93">then intraday index</text>
-        <path class="flow" d="M470 104 V156" marker-end="url(#arL)"/>
-
-        <rect class="box" x="695" y="28" width="190" height="76" rx="2"/>
-        <text class="tiny" x="709" y="50">T+2</text>
-        <text class="lab on" x="709" y="74">scores published</text>
-        <text class="tiny" x="709" y="93">both leaderboards</text>
-        <path class="flow" d="M790 104 V156" marker-end="url(#arL)"/>
-
-        <rect x="20" y="228" width="180" height="76" rx="2" fill="none" stroke="var(--rule)" stroke-width="1.2" stroke-dasharray="4 4"/>
-        <text class="tiny" x="34" y="250">ANY SOURCE</text>
-        <text class="lab on" x="34" y="274">own inputs</text>
-        <text class="tiny" x="34" y="293">weather, models</text>
-        <path class="flow" d="M200 266 H239" marker-end="url(#arL)"/>
-
-        <rect class="boxq" x="245" y="228" width="190" height="76" rx="2"/>
-        <text class="tiny" x="259" y="250">12:00 D&minus;1 &middot; GATE</text>
-        <text class="lab on" x="259" y="274">day-ahead file</text>
-        <text class="tiny" x="259" y="293">position + quantiles</text>
-        <path class="flow" d="M340 228 V176" marker-end="url(#arL)"/>
-
-        <rect class="boxq" x="515" y="228" width="190" height="76" rx="2"/>
-        <text class="tiny" x="529" y="250">H&minus;1 &middot; GATE</text>
-        <text class="lab on" x="529" y="274">intraday revision</text>
-        <text class="tiny" x="529" y="293">new position only</text>
-        <path class="flow" d="M610 228 V176" marker-end="url(#arL)"/>
-      </svg>
-      <figcaption><span class="fignum">Fig.&nbsp;1</span> <b>One delivery day, and what is known when.</b> Participants bring their own inputs; the platform publishes the series the score is computed from and, once final prices are in, the scores themselves. The day-ahead price arrives <i>after</i> the day-ahead gate has closed, so the first commitment is made blind to it. Both gates lock server-side.</figcaption>
-    </figure>
-
-    <div class="prose" style="margin-top:26px">
-      <p>Participants source their own inputs. Any data a participant can lawfully obtain is admissible, and none of it has to be declared. The platform ships a starter kit: free sources, tutorials, and a baseline model that produces a valid submission out of the box.</p>
-      <p>A submission is one file per gate: one row per settlement period, 96 rows for a delivery day. Files arrive by API or upload and lock server-side at the gate.</p>
-      <p><b>No future leakage.</b> Every leg is scored only on information that was available at the gate. There is no historical replay for scoring, ever.</p>
-    </div>
-
-    <details class="notes flat">
-      <summary>What is known at each gate</summary>
-      <div class="notes-body">
-        <p>No price for the delivery day is known at the day-ahead gate. The auction clears after it closes and publishes in the early afternoon of D&minus;1, so the first position is committed against a forecast of the price as well as of the generation. By the intraday gate the day-ahead price is settled and the intraday index has started to form. The imbalance price is not known to anyone until after delivery.</p>
-        <p>What the platform publishes is a record rather than a feed: the series each score was computed from, at the vintage used, so any result can be recomputed. It runs behind the market by design. Anything fresher is a fetch from the source, on the participant's own account.</p>
-        <p><b>Missed gates.</b> A gate with no file carries the previous position forward: miss the intraday revision and the day-ahead commitment stands, miss both and the full volume settles as imbalance.</p>
-        <p><b>Scoring lag.</b> Scores are computed at T+2, once final imbalance prices are published. Nothing is scored on preliminary prices, and published scores are never revised.</p>
-      </div>
-    </details>
-
-    <div class="vector" style="margin-top:22px">
-      <div class="vector-head">
-        <span>submission &middot; edition 01 &middot; gate DAY-AHEAD</span>
-        <span class="vh-key"><i class="k-req"></i>required <i class="k-opt"></i>optional</span>
-      </div>
-      <div class="vector-scroll">
-        <div class="vector-grid">
-          <span class="vc h t">period</span>
-          <span class="vc h req">position_mw</span>
-          <span class="vc h">battery_mw</span>
-          <span class="vc h">p10</span>
-          <span class="vc h">p50</span>
-          <span class="vc h">p90</span>
-          <span class="vc t">00:00</span><span class="vc req">41.5</span><span class="vc">&minus;2.0</span><span class="vc">28.3</span><span class="vc">43.1</span><span class="vc">61.0</span><span class="vc t">00:15</span><span class="vc req">43.0</span><span class="vc">&minus;2.0</span><span class="vc">29.6</span><span class="vc">44.7</span><span class="vc">62.8</span><span class="vc t">00:30</span><span class="vc req">44.2</span><span class="vc">0.0</span><span class="vc">30.9</span><span class="vc">46.0</span><span class="vc">64.1</span><span class="vc t">00:45</span><span class="vc req">45.1</span><span class="vc">+3.5</span><span class="vc">31.4</span><span class="vc">47.2</span><span class="vc">65.7</span><span class="vc t">01:00</span><span class="vc req">46.8</span><span class="vc">+3.5</span><span class="vc">32.7</span><span class="vc">48.9</span><span class="vc">67.2</span>
-          <span class="vc t el">&vellip;</span><span class="vc req el">&vellip;</span><span class="vc el">&vellip;</span>
-          <span class="vc el">&vellip;</span><span class="vc el">&vellip;</span><span class="vc el">&vellip;</span>
-          <span class="vc t">23:45</span><span class="vc req">38.6</span><span class="vc">+1.0</span>
-          <span class="vc">25.2</span><span class="vc">40.3</span><span class="vc">57.9</span>
-        </div>
-      </div>
-      <p class="vector-cap">96 rows, one per settlement period. Only <b>position_mw</b> is required; the quantile columns feed the forecast track and <b>battery_mw</b> schedules the storage. The intraday file has the same shape.</p>
-    </div>
-
-    </div>
-  </section>
-
-  <section class="s">
-    <h2 class="sidehead">The asset</h2>
-    <div class="s-body">
-    <div class="prose">
-      <p>The asset is a notional share of a bidding zone&rsquo;s aggregate output for one technology, for example onshore wind, the same share for every participant for the whole edition. The edition&rsquo;s anchor partner chooses the zone and the asset mix. Realised generation in a settlement period is the zonal series scaled to the notional nameplate P, y<sub>t</sub> = P &times; W<sub>t</sub> / C<sub>t</sub>, where W<sub>t</sub> is the zone&rsquo;s production of that technology for the period and C<sub>t</sub> the installed capacity in force, both from the transmission system operator&rsquo;s published data.</p>
-      <p>No single unit stands behind the position, so there is no outage to track and no unit availability to model. A zonal series is also smoother than one farm: percentage forecast errors are smaller than a single-asset edition would produce.</p>
-    </div>
-    </div>
-  </section>
-
-  <section class="s">
-    <h2 class="sidehead">Storage</h2>
-    <div class="s-body">
-    <div class="prose">
-      <p>An edition may attach storage to the same notional site, the same for everyone and starting empty. Its power, energy capacity, round-trip efficiency and cycle cost are set for the edition. Infeasible schedules are clipped, not rejected. The <b>battery_mw</b> column is what is optional: omit it and the battery stands idle.</p>
-      <p>The column is a schedule, not a second position: discharge positive, charge negative. <b>position_mw</b> stays the whole commitment, and what is physically delivered is the realised wind plus the schedule.</p>
-    </div>
-
-    <details class="notes flat">
-      <summary>Storage rules in full</summary>
-      <div class="notes-body">
-
-    <div class="rulebox">
-      <div class="leg">
-        <p class="tag b">Delivery</p>
-        <div>
-          <p class="f">y<sub>t</sub> + b<sub>t</sub></p>
-          <p class="n">Realised wind plus the battery schedule. Imbalance for the period is this less the committed position, and settles exactly as it does without a battery.</p>
-        </div>
-      </div>
-      <div class="leg">
-        <p class="tag g">State of charge</p>
-        <div>
-          <p class="f">e<sub>t+1</sub> = e<sub>t</sub> &minus; &Delta;t &middot; ( b<sub>t</sub><sup>+</sup> / &eta; + &eta; &middot; b<sub>t</sub><sup>&minus;</sup> )</p>
-          <p class="n">&Delta;t is a quarter hour, b<sup>+</sup> the discharge and b<sup>&minus;</sup> the charge part of the schedule, &eta; the one-way efficiency. Bounded by 0 &le; e &le; E and |b| &le; P<sub>b</sub>, the edition&rsquo;s energy and power limits.</p>
-        </div>
-      </div>
-      <div class="leg">
-        <p class="tag a">Cycle cost</p>
-        <div>
-          <p class="f">c &middot; &Delta;t &middot; b<sub>t</sub><sup>+</sup></p>
-          <p class="n">Charged on energy discharged, so a schedule that cycles on noise pays for it. <i>c</i> is calibrated from the amortised cell cost of a battery of this size.</p>
-        </div>
-      </div>
-    </div>
-
-        <p>An infeasible schedule is clipped rather than rejected: the engine bounds each value by the power limit and by the energy actually in the battery, settles the clipped schedule, and returns it with the score.</p>
-        <p>The battery starts the edition empty and its state of charge runs on from one period to the next, across days and rounds alike. There is no overnight reset: anything discharged has to have been charged first, at a price and with the losses paid.</p>
-        <p>The perfect-foresight benchmark is computed without the battery: wind only, against the same prices and the same impact term. Storage is upside against the benchmark rather than part of it: a schedule that works carries a score above 100&nbsp;%, and leaving the column out costs nothing but that upside.</p>
-      </div>
-    </details>
-    </div>
-  </section>
-
-  <section class="s">
-    <h2 class="sidehead">Submissions</h2>
-    <div class="s-body">
-    <div class="prose">
-      <p>Participants never place orders. For each delivery quarter they state the net position they want to hold after each gate, and the engine differences consecutive positions to recover the volume traded. Fills, queue priority and order lifetime are not modelled, so a valid entry is one column of numbers.</p>
-      <p>Two gates: day-ahead closes at 12:00 on D&minus;1, and one intraday revision is allowed up to H&minus;1. All orders are locked and timestamped at submission. That one revision captures most of the forecast-error decay between them. Further gates add infrastructure and submission burden for little measured skill, and can come in a later edition.</p>
-    </div>
-
-    <figure>
-      <svg viewBox="0 0 860 400" role="img" aria-label="A participant's position over two gates against a forecast distribution that narrows towards delivery, with the volume traded at each gate marked">
-        <line class="axis" x1="70" y1="330" x2="820" y2="330"/>
-        <line class="axis" x1="70" y1="40" x2="70" y2="330"/>
-        <line class="gline" x1="70" y1="70" x2="820" y2="70"/>
-        <line class="gline" x1="70" y1="200" x2="820" y2="200"/>
-        <text class="tiny" x="62" y="334" text-anchor="end">0</text>
-        <text class="tiny" x="62" y="204" text-anchor="end">50</text>
-        <text class="tiny" x="62" y="74" text-anchor="end">100</text>
-        <text class="tiny" x="26" y="180" transform="rotate(-90 26 180)" text-anchor="middle">MW</text>
-
-        <path class="uband" d="M150 109 L470 135 L760 153 L470 174 L150 213 Z"/>
-
-        <line class="real" x1="150" y1="153" x2="820" y2="153"/>
-        <text class="tiny" x="676" y="147" text-anchor="end">realised generation 68 MW</text>
-
-        <path class="pos" d="M150 195 L470 195 L470 174 L760 174"/>
-
-        <line class="gline" x1="150" y1="40" x2="150" y2="345"/>
-        <line class="gline" x1="470" y1="40" x2="470" y2="345"/>
-        <line class="gline" x1="760" y1="40" x2="760" y2="345"/>
-
-        <path d="M126 330 L126 195" stroke="var(--blue)" stroke-width="1.4" fill="none"/>
-        <path d="M121 200 L126 191 L131 200 Z" fill="var(--blue)"/>
-        <text class="lab b" x="160" y="272">52 MWh sold</text>
-        <text class="tiny" x="160" y="290">at the day-ahead price</text>
-
-        <path d="M446 195 L446 176" stroke="var(--green)" stroke-width="1.6" fill="none"/>
-        <path d="M441 181 L446 171 L451 181 Z" fill="var(--green)"/>
-        <text class="lab g" x="482" y="228">+8 MWh sold</text>
-        <text class="tiny" x="482" y="246">at the intraday index, less half the spread</text>
-
-        <path d="M786 174 L786 155" stroke="var(--amber)" stroke-width="1.6" fill="none"/>
-        <path d="M781 160 L786 150 L791 160 Z" fill="var(--amber)"/>
-        <text class="lab a" x="818" y="106" text-anchor="end">+8 MWh long</text>
-        <text class="tiny" x="818" y="124" text-anchor="end">settled at the imbalance price</text>
-
-        <text class="lab on" x="150" y="364" text-anchor="middle">day-ahead gate</text>
-        <text class="tiny" x="150" y="382" text-anchor="middle">12:00 on D&#8722;1</text>
-        <text class="lab on" x="470" y="364" text-anchor="middle">intraday gate</text>
-        <text class="tiny" x="470" y="382" text-anchor="middle">H&#8722;1</text>
-        <text class="lab on" x="760" y="364" text-anchor="middle">delivery</text>
-        <text class="tiny" x="760" y="382" text-anchor="middle">settlement</text>
-      </svg>
-      <figcaption><span class="fignum">Fig.&nbsp;2</span> <b>One delivery quarter, two decisions.</b> The shaded band is the participant's forecast uncertainty, narrowing as delivery approaches; the solid line is the position submitted. The engine never sees a trade; it differences the position at each gate and prices the difference. Whatever is left at delivery is imbalance.</figcaption>
-    </figure>
-    </div>
-  </section>
-
-  <section class="s">
-    <h2 class="sidehead">Settlement</h2>
-    <div class="s-body">
-    <div class="prose">
-      <p>Three legs, each against its own published price. Only imbalance carries a modelled term.</p>
-    </div>
-
-    <div class="rulebox col">
-      <div class="leg">
-        <p class="tag b">Day-ahead</p>
-        <div>
-          <p class="f">x<sub>DA</sub> &times; &pi;<sub>DA</sub></p>
-          <p class="n">Settled at the clearing price. Participants are price takers, so there is no impact term. Since the move to 15-minute market time units, all three legs sit on the same 96-row grid.</p>
-        </div>
-      </div>
-      <div class="leg">
-        <p class="tag g">Intraday</p>
-        <div>
-          <p class="f">(x<sub>ID</sub> &minus; x<sub>DA</sub>) &times; (&pi;<sub>ID</sub> &minus; sgn &middot; s/2)</p>
-          <p class="n">In the first edition, intraday volumes settle at the published intraday index plus or minus half the spread: you sell below the index and buy above it. Volume per quarter-hour is capped, so participants cannot meaningfully move the price. The planned upgrade is shadow-counterparty matching: your locked orders are matched after delivery against real exchange trades, and an order fills only if a real trade went through its price, and only up to a share of that trade&rsquo;s volume.</p>
-        </div>
-      </div>
-      <div class="leg">
-        <p class="tag a">Imbalance</p>
-        <div>
-          <p class="f">(y &minus; x<sub>ID</sub>) &times; (&pi;<sub>IMB</sub> &minus; &Delta;<sub>t</sub>)</p>
-          <p class="n">Settled at the single imbalance price for each quarter-hour. &Delta;<sub>t</sub> is the price impact of your own imbalance, estimated from the activated balancing bids as set out under <i>Price impact</i> below: steep when the system is tight, close to zero when it is not.</p>
-        </div>
-      </div>
-    </div>
-
-    <details class="notes flat">
-      <summary>Why only imbalance is corrected</summary>
-      <div class="notes-body">
-        <p>Day-ahead is a uniform-price auction: a marginal volume does not move the clearing price, so that leg takes no correction. Intraday is continuous trading against an order book, so the published index is a mid nobody transacts at, and crossing the spread is a real cost. Imbalance is the only leg where a participant's own volume plausibly moves the price they themselves receive.</p>
-      </div>
-    </details>
-
-    <figure>
-      <svg viewBox="0 0 860 330" role="img" aria-label="Revenue for one delivery quarter built up from the day-ahead, intraday and imbalance legs, compared against the perfect-foresight benchmark">
-        <line class="axis" x1="86" y1="262" x2="820" y2="262"/>
-        <line class="gline" x1="86" y1="60" x2="820" y2="60"/>
-        <line class="gline" x1="86" y1="161" x2="820" y2="161"/>
-        <text class="tiny" x="78" y="266" text-anchor="end">&euro;0</text>
-        <text class="tiny" x="78" y="165" text-anchor="end">&euro;2,400</text>
-        <text class="tiny" x="78" y="64" text-anchor="end">&euro;4,800</text>
-
-        <rect class="barB" x="112" y="126" width="104" height="136"/>
-        <line class="gline" x1="216" y1="126" x2="256" y2="126"/>
-        <rect class="barG" x="256" y="103" width="104" height="23"/>
-        <line class="gline" x1="360" y1="103" x2="400" y2="103"/>
-        <rect class="barA" x="400" y="91" width="104" height="12"/>
-        <line class="gline" x1="504" y1="91" x2="576" y2="91"/>
-        <rect class="barI" x="576" y="91" width="104" height="171"/>
-        <rect class="ghost" x="716" y="63" width="104" height="199"/>
-
-        <text class="lab on" x="164" y="118" text-anchor="middle">3,224</text>
-        <text class="lab g" x="308" y="96" text-anchor="middle">+556</text>
-        <text class="lab a" x="452" y="84" text-anchor="middle">+288</text>
-        <text class="lab on" x="628" y="84" text-anchor="middle">4,068</text>
-        <text class="lab" x="768" y="56" text-anchor="middle">4,726</text>
-
-        <path d="M700 91 L700 63" stroke="var(--amber)" stroke-width="1.6" fill="none"/>
-        <path d="M695 86 L700 96 L705 86 Z" fill="var(--amber)"/>
-        <path d="M695 68 L700 58 L705 68 Z" fill="var(--amber)"/>
-        <text class="lab a" x="668" y="38" text-anchor="middle">13.9 pts short</text>
-
-        <text class="tiny" x="164" y="286" text-anchor="middle">day-ahead</text>
-        <text class="tiny" x="164" y="302" text-anchor="middle">52 MWh &times; &euro;62.00</text>
-        <text class="tiny" x="308" y="286" text-anchor="middle">intraday</text>
-        <text class="tiny" x="308" y="302" text-anchor="middle">8 MWh &times; &euro;69.50</text>
-        <text class="tiny" x="452" y="286" text-anchor="middle">imbalance</text>
-        <text class="tiny" x="452" y="302" text-anchor="middle">8 MWh &times; &euro;36.00</text>
-        <text class="tiny" x="628" y="286" text-anchor="middle">realised</text>
-        <text class="tiny" x="628" y="302" text-anchor="middle">score 86.1%</text>
-        <text class="tiny" x="768" y="286" text-anchor="middle">perfect foresight</text>
-        <text class="tiny" x="768" y="302" text-anchor="middle">same spread, same impact</text>
-      </svg>
-      <figcaption><span class="fignum">Fig.&nbsp;3</span> <b>The score is a ratio, so the benchmark plays by the same rules.</b> Perfect foresight knows the generation and every price in advance, but still pays the intraday spread and the same impact term. Without that, the ratio rewards exactly the behaviour the impact term exists to prevent.</figcaption>
-    </figure>
-    </div>
-  </section>
-
-  <section class="s">
-    <h2 class="sidehead">Price impact</h2>
-    <div class="s-body">
-    <div class="prose">
-      <p>The published imbalance price is the price that occurred given the system imbalance that actually happened, which did not include the participant's notional wind. The data holds one realisation, not a function from volume to price: a missing counterfactual, not a missing dataset.</p>
-      <p>Price impact is estimated per quarter-hour from the activated balancing-energy bids (aFRR and mFRR) in merit order. Your imbalance is added to the system&rsquo;s actual imbalance, and you are charged the difference between the resulting marginal price and the published one. The penalty is therefore steep when the system is tight and close to zero when it isn&rsquo;t. Each participant is priced against the real system on their own, so scores stay independent of each other.</p>
-    </div>
-
-    <details class="notes flat">
-      <summary>Why not leave the term out</summary>
-      <div class="notes-body">
-        <p>Against a fixed price path, any period where the imbalance price beat day-ahead has one answer: commit nothing and take the whole volume at imbalance. A leaderboard of corner solutions ranks a price read rather than forecasting and decision skill. A single constant coefficient prevents that, but is too soft in tight periods and too punitive in slack ones.</p>
-      </div>
-    </details>
-
-    <figure>
-      <svg viewBox="0 0 860 320" role="img" aria-label="A fixed impact slope compared with the real balancing merit order the edition prices imbalance against">
-        <text class="mono" x="70" y="30" style="font-size:13px; letter-spacing:.09em">A FIXED SLOPE</text>
-        <line class="axis" x1="70" y1="250" x2="400" y2="250"/>
-        <line class="axis" x1="70" y1="56" x2="70" y2="250"/>
-        <line class="med" x1="70" y1="90" x2="400" y2="90"/>
-        <text class="tiny" x="396" y="84" text-anchor="end">published price, no impact</text>
-        <path d="M70 90 L400 168" stroke="var(--blue)" stroke-width="2.4" fill="none"/>
-        <text class="lab b" x="330" y="126" text-anchor="middle">slack period</text>
-        <path d="M70 90 L400 244" stroke="var(--amber)" stroke-width="2.4" fill="none"/>
-        <text class="lab a" x="330" y="234" text-anchor="end">tight period</text>
-        <text class="tiny" x="235" y="278" text-anchor="middle">your imbalance volume &#8594;</text>
-        <text class="tiny" x="40" y="150" transform="rotate(-90 40 150)" text-anchor="middle">price you receive</text>
-
-        <text class="mono" x="490" y="30" style="font-size:13px; letter-spacing:.09em">WHAT THE EDITION USES</text>
-        <line class="axis" x1="490" y1="250" x2="820" y2="250"/>
-        <line class="axis" x1="490" y1="56" x2="490" y2="250"/>
-        <path d="M490 90 L536 90 L536 104 L578 104 L578 116 L620 116 L620 142 L662 142 L662 158 L700 158 L700 200 L740 200 L740 214 L778 214 L778 246 L820 246"
-              stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
-        <path d="M490 90 L820 244" class="ghost"/>
-        <text class="lab on" x="816" y="70" text-anchor="end">activated bids</text>
-        <text class="tiny" x="816" y="88" text-anchor="end">aFRR and mFRR, in merit order</text>
-        <text class="tiny" x="655" y="278" text-anchor="middle">your imbalance volume &#8594;</text>
-      </svg>
-      <figcaption><span class="fignum">Fig.&nbsp;4</span> <b>Your imbalance is priced on the real merit order, quarter-hour by quarter-hour.</b> A fixed slope is too soft when the system is tight and too punitive when it is slack. Adding your volume to the system imbalance and reading the marginal price off the activated aFRR and mFRR bids follows the staircase as it was on the day.</figcaption>
-    </figure>
-    </div>
-  </section>
-
-  <section class="s">
-    <h2 class="sidehead">Two tracks</h2>
-    <div class="s-body">
-    <div class="prose">
-      <p>The required column is a position, scored on captured value. The optional quantile columns are scored on pinball loss, the standard rule for quantile forecasts, as a separate table. A forecaster enters with the columns they already understand and can step across in a later round.</p>
-      <p>Every submission above baseline is also combined into one aggregate, a median position on the value track and a quantile-wise median on the forecast track, scored under its own name alongside everyone else.</p>
-    </div>
-
-    <details class="notes flat">
-      <summary>Why two tracks, and why the aggregate competes</summary>
-      <div class="notes-body">
-        <p>Bundling forecasting with trading deters entrants: almost nobody enters who is not already working in energy. Splitting the tables keeps the trading task without making it the entry requirement.</p>
-        <p>Combined forecasts routinely beat almost every individual that goes into them, and the aggregate faces the same realised prices and the same impact term, so finishing above it is a result in itself.</p>
-      </div>
-    </details>
-
-    <figure>
-      <svg viewBox="0 0 860 250" role="img" aria-label="One submission file feeding two separate leaderboards, a value track from the position column and a forecast track from the quantile columns">
-        <rect class="box" x="40" y="56" width="292" height="138" rx="2"/>
-        <text class="mono" x="56" y="86" style="font-size:12.5px; letter-spacing:.08em">SUBMISSION &middot; ONE FILE</text>
-        <rect class="boxq" x="56" y="100" width="260" height="32" rx="2"/>
-        <text class="lab on" x="66" y="120">position_mw</text>
-        <text class="tiny" x="306" y="121" text-anchor="end">required</text>
-        <rect x="56" y="142" width="260" height="32" rx="2" fill="none" stroke="var(--rule)" stroke-width="1.2"/>
-        <text class="lab" x="66" y="163">p10 &middot; p50 &middot; p90</text>
-        <text class="tiny" x="306" y="163" text-anchor="end">optional</text>
-
-        <path class="flow" d="M332 116 C 366 116, 378 92, 414 92" marker-end="url(#ar)"/>
-        <path class="flow" d="M332 158 C 366 158, 378 178, 414 178" marker-end="url(#ar)"/>
-        <defs>
-          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="var(--ink2)"/>
-          </marker>
-        </defs>
-
-        <rect class="box" x="420" y="56" width="250" height="66" rx="2"/>
-        <text class="lab on" x="436" y="84">Value track</text>
-        <text class="tiny" x="436" y="106">share of perfect foresight</text>
-
-        <rect class="box" x="420" y="142" width="250" height="66" rx="2"/>
-        <text class="lab on" x="436" y="170">Forecast track</text>
-        <text class="tiny" x="436" y="192">pinball loss</text>
-
-        <path class="flow" d="M670 89 C 682 89, 686 135, 694 135" marker-end="url(#ar)"/>
-        <path class="flow" d="M670 175 C 682 175, 686 135, 694 135" marker-end="url(#ar)"/>
-        <rect class="box" x="700" y="102" width="152" height="66" rx="2"/>
-        <text class="lab on" x="776" y="130" text-anchor="middle">Meta-forecast</text>
-        <text class="tiny" x="776" y="151" text-anchor="middle">aggregated field</text>
-      </svg>
-      <figcaption><span class="fignum">Fig.&nbsp;5</span> <b>Two tables, one submission, no second registration.</b> Both tracks feed the aggregate that competes on the monthly and annual leaderboards under its own name.</figcaption>
-    </figure>
-    </div>
-  </section>
-
-  <section class="s">
-    <h2 class="sidehead">Calendar</h2>
-    <div class="s-body">
-    <div class="prose">
-      <p><b>Annual, continuous, monthly awards.</b> The competition runs all year, so results cover every season, not only one stretch of weather and prices.</p>
-      <ul>
-        <li>Each calendar month is a round with its own leaderboard and award.</li>
-        <li>The annual table, built from monthly points, decides the main prize.</li>
-        <li>New participants can join at any time and start with a warm-up month.</li>
-        <li>The first edition is targeted for early 2027.</li>
-      </ul>
-    </div>
-
-    <details class="notes flat">
-      <summary>Participation grants</summary>
-      <div class="notes-body">
-        <p>Participants who complete a month above the baseline may receive a modest participation grant, as the US power system operation competitions do. It buys effort from people who would otherwise treat this as a weekend project.</p>
-      </div>
-    </details>
-
-    <figure>
-      <svg viewBox="0 0 860 190" role="img" aria-label="The competition year: a warm-up month on joining, then twelve monthly rounds each with an award, and an annual table built from monthly points">
-        <line class="axis" x1="40" y1="112" x2="820" y2="112"/>
-        <rect x="40" y="82" width="110" height="30" rx="2" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.2"/>
-        <text class="lab b" x="95" y="102" text-anchor="middle">warm-up</text>
-        <text class="tiny" x="95" y="134" text-anchor="middle">on joining, live data</text>
-        <text class="tiny" x="95" y="150" text-anchor="middle">no prizes</text>
-        <path d="M152 97 L170 97" stroke="var(--ink2)" stroke-width="1.4" marker-end="url(#ar2)"/>
-        <defs>
-          <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill="var(--ink2)"/>
-          </marker>
-        </defs>
-        <rect x="176" y="82" width="48" height="30" rx="2" class="box"/>
-        <text class="lab on" x="200" y="102" text-anchor="middle">J</text>
-        <circle cx="200" cy="60" r="3.4" fill="var(--green)"/>
-        <rect x="230" y="82" width="48" height="30" rx="2" class="box"/>
-        <text class="lab on" x="254" y="102" text-anchor="middle">F</text>
-        <circle cx="254" cy="60" r="3.4" fill="var(--green)"/>
-        <rect x="284" y="82" width="48" height="30" rx="2" class="box"/>
-        <text class="lab on" x="308" y="102" text-anchor="middle">M</text>
-        <circle cx="308" cy="60" r="3.4" fill="var(--green)"/>
-        <rect x="338" y="82" width="48" height="30" rx="2" class="box"/>
-        <text class="lab on" x="362" y="102" text-anchor="middle">A</text>
-        <circle cx="362" cy="60" r="3.4" fill="var(--green)"/>
-        <rect x="392" y="82" width="48" height="30" rx="2" class="box"/>
-        <text class="lab on" x="416" y="102" text-anchor="middle">M</text>
-        <circle cx="416" cy="60" r="3.4" fill="var(--green)"/>
-        <rect x="446" y="82" width="48" height="30" rx="2" class="box"/>
-        <text class="lab on" x="470" y="102" text-anchor="middle">J</text>
-        <circle cx="470" cy="60" r="3.4" fill="var(--green)"/>
-        <rect x="500" y="82" width="48" height="30" rx="2" class="box"/>
-        <text class="lab on" x="524" y="102" text-anchor="middle">J</text>
-        <circle cx="524" cy="60" r="3.4" fill="var(--green)"/>
-        <rect x="554" y="82" width="48" height="30" rx="2" class="box"/>
-        <text class="lab on" x="578" y="102" text-anchor="middle">A</text>
-        <circle cx="578" cy="60" r="3.4" fill="var(--green)"/>
-        <rect x="608" y="82" width="48" height="30" rx="2" class="box"/>
-        <text class="lab on" x="632" y="102" text-anchor="middle">S</text>
-        <circle cx="632" cy="60" r="3.4" fill="var(--green)"/>
-        <rect x="662" y="82" width="48" height="30" rx="2" class="box"/>
-        <text class="lab on" x="686" y="102" text-anchor="middle">O</text>
-        <circle cx="686" cy="60" r="3.4" fill="var(--green)"/>
-        <rect x="716" y="82" width="48" height="30" rx="2" class="box"/>
-        <text class="lab on" x="740" y="102" text-anchor="middle">N</text>
-        <circle cx="740" cy="60" r="3.4" fill="var(--green)"/>
-        <rect x="770" y="82" width="48" height="30" rx="2" class="box"/>
-        <text class="lab on" x="794" y="102" text-anchor="middle">D</text>
-        <circle cx="794" cy="60" r="3.4" fill="var(--green)"/>
-        <text class="lab g" x="494" y="40" text-anchor="middle">a leaderboard and an award every month</text>
-        <text class="tiny" x="494" y="134" text-anchor="middle">live delivery days, scored at T+2 on final imbalance prices</text>
-        <text class="tiny" x="494" y="150" text-anchor="middle">the annual table, built from monthly points, decides the main prize</text>
-      </svg>
-      <figcaption><span class="fignum">Fig.&nbsp;6</span> <b>A year live, twelve chances to win something.</b> Entry is open all year: newcomers warm up for a month on live data, then join the monthly rounds. Every score comes from live gates; nothing is replayed on history.</figcaption>
-    </figure>
-    </div>
-  </section>
-
-  <section class="s">
-    <h2 class="sidehead">Open parameters</h2>
-    <div class="s-body">
-    <div class="prose">
-      <p>None of the values below is fixed. The anchor partner chooses the market and the asset; the edition's advisory board settles these parameters before the first live month. What follows is the starting proposal, with each value backtested on a season of data from the chosen zone and published with its reasoning.</p>
-    </div>
-
-    <div class="tablewrap col">
-      <table>
-        <caption>Proposed values for edition one</caption>
-        <thead>
-          <tr><th>Parameter</th><th>Proposed</th><th>How it gets justified</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Notional asset</td><td class="v">set by the sponsor</td><td>A fixed share of the chosen zone&rsquo;s aggregate output for one technology, scaled to a notional nameplate from the transmission system operator&rsquo;s published data.</td></tr>
-          <tr><td>Gates</td><td class="v">12:00 D&minus;1, H&minus;1</td><td>Day-ahead auction close and one intraday revision. Submissions lock server-side.</td></tr>
-          <tr><td>Period</td><td class="v">15 min</td><td>Matches imbalance settlement and, since European day-ahead markets moved to quarter-hourly products, the day-ahead auction too.</td></tr>
-          <tr><td>Intraday spread</td><td class="v">s, then shadow matching</td><td>First edition: the published index plus or minus half of <i>s</i>, calibrated from observed trade dispersion around the index in the chosen zone over a full season. Then shadow matching on exchange trades.</td></tr>
-          <tr><td>Intraday volume cap</td><td class="v">per quarter-hour</td><td>To calibrate, so participants cannot meaningfully move the price.</td></tr>
-          <tr><td>Impact base</td><td class="v">bid ladder</td><td>From the activated aFRR/mFRR bid ladder, per quarter-hour: your imbalance is added to the system&rsquo;s and priced at the resulting marginal price.</td></tr>
-          <tr><td>Impact scaling</td><td class="v">0.5&ndash;3&times;</td><td>Period spread against its running median, clipped, so tight periods bite and slack ones do not.</td></tr>
-          <tr><td>Imbalance rule</td><td class="v">single price</td><td>One imbalance price per quarter-hour for both directions.</td></tr>
-          <tr><td>Scoring lag</td><td class="v">T+2</td><td>Leaderboard waits for final imbalance prices rather than preliminary ones.</td></tr>
-          <tr><td>Storage</td><td class="v">set by the sponsor</td><td>Sized to what is typically built alongside the asset in the zone. Identical for everyone, empty at the start of the edition, optional to schedule.</td></tr>
-          <tr><td>Round-trip efficiency</td><td class="v">90&nbsp;%</td><td>Split evenly across charge and discharge. Bounds and losses are checked by the engine, not by the participant.</td></tr>
-          <tr><td>Cycle cost</td><td class="v">c</td><td>Per MWh discharged, from the amortised cell cost of a battery this size. Set high enough that cycling on forecast noise does not pay.</td></tr>
-          <tr><td>Aggregation rule</td><td class="v">median</td><td>Median position and quantile-wise median across submissions above baseline. Compared with the mean and a trimmed mean on warm-up data before the first live month.</td></tr>
-          <tr><td>Rounds</td><td class="v">monthly rounds, annual table</td><td>Each calendar month is a round with its own leaderboard and award; the annual table, built from monthly points, decides the main prize.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    </div>
-  </section>
-
-</main>
-</div>
 
 <footer>
   <div class="wrap foot">
-    <span style="font-family:Inter,system-ui,sans-serif; font-weight:900; font-style:italic; letter-spacing:-.032em; font-size:1.2rem; color:var(--ink)">Foretec</span>
-    <span>Brussels</span>
-    <span><a href="https://energybench.foretec.co">Energy Bench</a> &middot; <a href="https://github.com/ujohn33/foretec-energy-bench">GitHub</a> &middot; <a href="https://huggingface.co/datasets/ujohn33/foretec-energy-bench">Dataset</a></span>
+    <a href="#top" class="logo" aria-label="EnergyLeague"><svg style="width:24px;height:24px"><use href="#podium"/></svg><span class="word">Energy<em>League</em></span></a>
+    <span>Run by Foretec with VUB, Brussels</span>
+    <span><a href="https://energybench.foretec.co">EnergyBench</a> &middot; <a href="https://github.com/ujohn33/foretec-energy-bench">GitHub</a></span>
     <span><a href="mailto:evgeny@foretec.be">evgeny@foretec.be</a></span>
   </div>
 </footer>
@@ -1207,7 +503,10 @@ tr:last-child td{border-bottom:0}
 (function(){
   "use strict";
 
-  /* ---------- imbalance-price strip ---------- */
+  /* old links to the retired mechanics page land on "How it works" */
+  if (location.hash.indexOf("#/") === 0) location.replace(location.hash.indexOf("mechanics") > 0 ? "#how" : "#top");
+
+  /* imbalance-price strip: one day, 96 quarter-hours */
   var bars = document.getElementById("bars"), seed = 20260901;
   function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
   var frag = document.createDocumentFragment(), level = 0.35;
@@ -1221,162 +520,42 @@ tr:last-child td{border-bottom:0}
   }
   bars.appendChild(frag);
 
-  /* ---------- model: a wind asset, day-ahead + intraday + imbalance (illustrative prices) ---------- */
-  var Q = [22.75,25.86,27.97,29.62,31.01,32.21,33.29,34.27,35.18,36.02,36.81,37.55,38.26,38.94,39.59,40.21,40.82,41.4,41.96,42.51,43.05,43.57,44.08,44.57,45.06,45.54,46.01,46.47,46.93,47.37,47.82,48.25,48.68,49.11,49.53,49.94,50.36,50.76,51.17,51.57,51.97,52.37,52.76,53.16,53.55,53.94,54.32,54.71,55.09,55.48,55.86,56.24,56.63,57.01,57.39,57.78,58.16,58.54,58.93,59.32,59.7,60.09,60.49,60.88,61.28,61.67,62.08,62.48,62.89,63.3,63.72,64.14,64.56,65,65.43,65.88,66.33,66.79,67.26,67.74,68.23,68.73,69.24,69.77,70.32,70.88,71.47,72.08,72.72,73.39,74.1,74.86,75.68,76.57,77.55,78.67,80,81.66,84.06];
-  var PDA = 80, RESID = 7;
-  function prices(j){
-    return (j % 10 === 0) ? {long:10, short:400, idSell:66, idBuy:115}
-                          : {long:58, short:108, idSell:72, idBuy:90};
+  /* both forms post to the waiting list shared with energybench.foretec.co */
+  function wire(form, payload){
+    var err = form.querySelector(".err"), done = form.querySelector(".done");
+    function fail(msg){ err.textContent = msg; err.hidden = false; }
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      err.hidden = true;
+      var email = form.querySelector("input[type=email]").value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Please enter a valid email address.");
+      if (!form.querySelector(".consent input").checked) return fail("Please tick the box so we may email you.");
+      var btn = form.querySelector("button"); btn.disabled = true;
+      var body = payload(); body.email = email; body.consent = true;
+      body.website = form.querySelector(".hp input").value;
+      fetch("https://energybench.foretec.co/api/waitlist", {
+        method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
+        body: JSON.stringify(body)
+      }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok: r.ok, j: j}; }); })
+        .then(function(x){
+          if (x.ok){
+            Array.prototype.forEach.call(form.children, function(c){ if (c !== done) c.hidden = true; });
+            done.hidden = false;
+          } else fail(x.j.error || "Something went wrong. Please email evgeny@foretec.be.");
+        })
+        .catch(function(){ fail("Could not reach the server. Please email evgeny@foretec.be."); })
+        .then(function(){ btn.disabled = false; });
+    });
   }
-  var perfect = Q.reduce(function(s,g){ return s + g * PDA; }, 0) / Q.length;
-
-  function captured(L, alpha){
-    var c = Q[L-1], tot = 0;
-    for (var j = 0; j < Q.length; j++){
-      var g = Q[j], s = (j % 2 === 0) ? 1 : -1, P = prices(j);
-      var a = alpha * ((g - s * RESID) - c);
-      var imb = g - (c + a);
-      tot += c * PDA + a * (a > 0 ? P.idSell : P.idBuy) + imb * (imb > 0 ? P.long : P.short);
-    }
-    return tot / Q.length / perfect;
-  }
-
-  var curveDA = [], curveID = [], bestDA = 1;
-  for (var L = 1; L <= 99; L++){
-    curveDA.push(captured(L, 0));
-    var best = 0;
-    for (var k = 0; k <= 20; k++){ var v = captured(L, k/20); if (v > best) best = v; }
-    curveID.push(best);
-    if (curveDA[L-1] > curveDA[bestDA-1]) bestDA = L;
-  }
-
-  /* ---------- chart ---------- */
-  var W = 900, H = 380, PL = 56, PR = 18, PT = 26, PB = 44;
-  var lo = 0.58, hi = 1.00;
-  function X(L){ return PL + (L - 1) / 98 * (W - PL - PR); }
-  function Y(v){ return PT + (hi - Math.max(lo, Math.min(hi, v))) / (hi - lo) * (H - PT - PB); }
-
-  var chart = document.getElementById("chart"), NS = "http://www.w3.org/2000/svg";
-  function mk(tag, at, txt){
-    var n = document.createElementNS(NS, tag);
-    for (var k in at) n.setAttribute(k, at[k]);
-    if (txt != null) n.textContent = txt;
-    return n;
-  }
-  [0.60, 0.70, 0.80, 0.90, 1.00].forEach(function(v){
-    chart.appendChild(mk("line", {x1:PL, x2:W-PR, y1:Y(v), y2:Y(v), "class":"grid", opacity: v===1 ? .95 : .45}));
-    chart.appendChild(mk("text", {x:10, y:Y(v)+4}, Math.round(v*100) + "%"));
+  wire(document.getElementById("bidform"), function(){
+    var msg = document.getElementById("b-msg").value.trim();
+    return {role: "sponsor", org: document.getElementById("b-org").value.trim(),
+            message: ("Bid: " + document.getElementById("b-cat").value + (msg ? "\n" + msg : ""))};
   });
-
-  function path(arr){ return arr.map(function(v,i){ return (i?"L":"M") + X(i+1).toFixed(1) + " " + Y(v).toFixed(1); }).join(" "); }
-  var bandD = path(curveID) + " L" + X(99).toFixed(1) + " " + Y(curveDA[98]).toFixed(1) +
-              curveDA.slice().reverse().map(function(v,i){ return " L" + X(99-i).toFixed(1) + " " + Y(v).toFixed(1); }).join("") + " Z";
-  chart.appendChild(mk("path", {d:bandD, "class":"band"}));
-  chart.appendChild(mk("path", {d:path(curveID), "class":"c-id"}));
-  chart.appendChild(mk("path", {d:path(curveDA), "class":"c-da"}));
-
-  chart.appendChild(mk("line", {x1:X(bestDA), x2:X(bestDA), y1:PT, y2:H-PB, "class":"opt"}));
-  chart.appendChild(mk("text", {x:X(bestDA)-5, y:PT+12, "text-anchor":"end", fill:"var(--blue)"}, "best p" + bestDA));
-
-  var labID = mk("text", {x:X(80), y:PT+10, "text-anchor":"middle", "class":"big g"}, "recoverable in intraday");
-  var labDA = mk("text", {x:X(60), y:PT+10, "text-anchor":"end", fill:"var(--blue)", "class":"big"}, "day-ahead only");
-  chart.appendChild(labID); chart.appendChild(labDA);
-
-  var cursor = mk("line", {x1:X(50), x2:X(50), y1:PT, y2:H-PB, "class":"cursor"});
-  chart.appendChild(cursor);
-  var dotDA = mk("circle", {cx:X(50), cy:Y(curveDA[49]), r:4.5, fill:"var(--blue)"});
-  var dotID = mk("circle", {cx:X(50), cy:Y(curveID[49]), r:4.5, fill:"var(--green)"});
-  chart.appendChild(dotDA); chart.appendChild(dotID);
-
-  chart.appendChild(mk("text", {x:PL, y:H-14}, "p1"));
-  chart.appendChild(mk("text", {x:W-PR, y:H-14, "text-anchor":"end"}, "p99"));
-  chart.appendChild(mk("text", {x:(PL+W-PR)/2, y:H-14, "text-anchor":"middle"}, "percentile of your forecast committed day-ahead"));
-
-  var slider = document.getElementById("q"),
-      elDA = document.getElementById("pctDA"), elID = document.getElementById("pctID"),
-      elCommit = document.getElementById("commit"), elVerdict = document.getElementById("verdict");
-
-  function render(){
-    var L = +slider.value, vDA = curveDA[L-1], vID = curveID[L-1], c = Q[L-1], x = X(L);
-    cursor.setAttribute("x1", x); cursor.setAttribute("x2", x);
-    dotDA.setAttribute("cx", x); dotDA.setAttribute("cy", Y(vDA));
-    dotID.setAttribute("cx", x); dotID.setAttribute("cy", Y(vID));
-    labID.setAttribute("y", (Y(curveID[79]) + Y(curveDA[79])) / 2 + 4);
-    labDA.setAttribute("y", Y(curveDA[59]) + 22);
-    elDA.textContent = (vDA*100).toFixed(1) + "%";
-    elID.textContent = "+" + (vID - vDA >= 0 ? "" : "") + ((vID - vDA)*100).toFixed(1) + " pts";
-    elCommit.textContent = "sell " + c.toFixed(1) + "%";
-
-    var gap = (vID - vDA) * 100;
-    if (L === bestDA){
-      elVerdict.textContent = "The best you can do committing once. The shaded gap is small here, because there is little left to fix.";
-    } else if (L > 88){
-      elVerdict.textContent = "You have sold power you will probably not generate. The gap is wide: intraday would rescue most of it.";
-    } else if (L < bestDA - 18){
-      elVerdict.textContent = "Too cautious: generation goes to imbalance instead of the day-ahead price.";
-    } else {
-      elVerdict.textContent = "Commit worse and the shaded gap widens, because intraday has more to correct.";
-    }
-  }
-
-  /* ---------- drag / hover on the chart ---------- */
-  function levelFromEvent(e){
-    var r = chart.getBoundingClientRect();
-    var t = ((e.clientX - r.left) / r.width * W - PL) / (W - PL - PR);
-    return Math.max(1, Math.min(99, Math.round(t * 98 + 1)));
-  }
-  function scrub(e){
-    var L = levelFromEvent(e);
-    if (L !== +slider.value){ slider.value = L; render(); }
-  }
-  var dragging = false;
-  chart.addEventListener("pointerdown", function(e){ dragging = true; chart.setPointerCapture(e.pointerId); scrub(e); e.preventDefault(); });
-  chart.addEventListener("pointerup", function(e){ dragging = false; try{ chart.releasePointerCapture(e.pointerId); }catch(err){} });
-  chart.addEventListener("pointercancel", function(){ dragging = false; });
-  chart.addEventListener("pointermove", function(e){ if (dragging || e.pointerType === "mouse") scrub(e); });
-  slider.addEventListener("input", render);
-  render();
-
-  /* ---------- updates form ---------- */
-  /* stored on the waiting list shared with energybench.foretec.co/compete.html */
-  var form = document.getElementById("signup"), err = document.getElementById("err");
-  function fail(msg){ err.textContent = msg; err.hidden = false; }
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    err.hidden = true;
-    var email = document.getElementById("email").value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Please enter a valid email address.");
-    if (!document.getElementById("consent").checked) return fail("Please tick the box so we may email you.");
-    var btn = form.querySelector("button"); btn.disabled = true;
-    fetch("https://energybench.foretec.co/api/waitlist", {
-      method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
-      body: JSON.stringify({email: email, role: document.getElementById("role").value,
-                            message: document.getElementById("message").value.trim(), consent: true,
-                            website: document.getElementById("website").value})
-    }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok: r.ok, j: j}; }); })
-      .then(function(x){
-        if (x.ok){ form.hidden = true; document.getElementById("note").hidden = true; document.getElementById("done").hidden = false; }
-        else fail(x.j.error || "Something went wrong, please try again later.");
-      })
-      .catch(function(){ fail("Could not reach the server, please try again later."); })
-      .then(function(){ btn.disabled = false; });
+  wire(document.getElementById("joinform"), function(){
+    return {role: document.getElementById("j-role").value, message: document.getElementById("j-msg").value.trim()};
   });
 })();
-  /* ---------- pages ---------- */
-  var pHome = document.getElementById("page-home"),
-      pMech = document.getElementById("page-mechanics");
-  function route(){
-    var h = location.hash || "";
-    var mech = h.indexOf("#/mechanics") === 0;
-    pHome.hidden = mech; pMech.hidden = !mech;
-    document.getElementById("navMech").classList.toggle("on", mech);
-    if(mech || h === "" || h === "#/"){ window.scrollTo(0,0); }
-    else if(h.charAt(1) !== "/"){
-      var t = document.getElementById(h.slice(1));
-      if(t) t.scrollIntoView();
-    }
-  }
-  window.addEventListener("hashchange", route);
-  route();
-
 </script>
+</body>
+</html>
