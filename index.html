@@ -83,7 +83,18 @@ header.top{border-bottom:1px solid var(--rule); background:var(--ground); positi
 .logo svg{width:34px; height:34px; display:block; flex:0 0 auto}
 .word{font-family:Inter,system-ui,sans-serif; font-weight:900; font-style:italic; font-size:1.65rem; letter-spacing:-.04em; line-height:1; color:var(--ink)}
 .word em{font-style:italic; color:var(--league)}
-.m-ink{fill:var(--ink)} .m-win{fill:var(--league)}
+.m-ink{fill:var(--ink)} .m-win{fill:var(--league)} .b-lead{fill:var(--blue-ink)}
+.brands{display:flex; align-items:center; gap:16px; min-width:0}
+.brule{width:1.5px; height:26px; background:var(--ink); opacity:.22; flex:none}
+.bench-logo .word{font-size:1.2rem} .bench-logo svg{width:24px; height:24px}
+.bench-logo .word em{color:var(--blue-ink)}
+.bench-logo:hover{opacity:.8}
+.bench-logo.big .word{font-size:1.65rem} .bench-logo.big svg{width:32px; height:32px}
+.bench-head{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.umbrella{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+.ftc{font-family:Inter,system-ui,sans-serif; font-weight:900; font-style:italic; letter-spacing:-.032em; font-size:1.2rem; color:var(--ink); padding-right:16px; border-right:1px solid var(--rule)}
+.logo.sm .word{font-size:1.05rem} .logo.sm svg{width:20px; height:20px}
+@media(max-width:600px){ .brands .brule, .brands .bench-logo .word{display:none} .brands{gap:10px} }
 @media(max-width:520px){ .word{font-size:1.35rem} .logo svg{width:28px; height:28px} }
 .top-nav{display:flex; gap:24px; align-items:center}
 .top-nav a{font-size:.86rem; color:var(--ink2); text-decoration:none; border-bottom:1px solid transparent; padding-bottom:2px}
@@ -241,7 +252,6 @@ button:disabled{opacity:.5; cursor:default}
 
 footer{border-top:1px solid var(--rule); padding:34px 0 56px; color:var(--ink2); font-size:.85rem}
 .foot{display:flex; justify-content:space-between; gap:18px 28px; flex-wrap:wrap; align-items:center}
-.foot .word{font-size:1.15rem}
 
 @media (prefers-reduced-motion:reduce){ *{animation:none !important; transition:none !important} }
 </style>
@@ -249,12 +259,17 @@ footer{border-top:1px solid var(--rule); padding:34px 0 56px; color:var(--ink2);
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="benchmark" viewBox="0 0 52 52"><g transform="skewX(-12) translate(10 0)"><rect class="b-lead" x="4" y="9" width="38" height="8" rx="2"/><rect class="m-ink" x="4" y="22" width="28" height="8" rx="2"/><rect class="m-ink" x="4" y="35" width="18" height="8" rx="2"/></g></symbol>
   <symbol id="podium" viewBox="0 0 52 52"><g transform="skewX(-12) translate(9 0)"><rect class="m-ink" x="2" y="22" width="13" height="21" rx="2"/><rect class="m-win" x="17" y="9" width="13" height="34" rx="2"/><rect class="m-ink" x="32" y="29" width="13" height="14" rx="2"/></g></symbol>
 </svg>
 
 <header class="top">
   <div class="wrap top-in">
-    <a href="#top" class="logo" aria-label="EnergyLeague"><svg><use href="#podium"/></svg><span class="word">Energy<em>League</em></span></a>
+    <div class="brands">
+      <a href="#top" class="logo" aria-label="EnergyLeague"><svg><use href="#podium"/></svg><span class="word">Energy<em>League</em></span></a>
+      <span class="brule" aria-hidden="true"></span>
+      <a href="https://energybench.foretec.co" class="logo bench-logo" aria-label="EnergyBench, the sister project"><svg><use href="#benchmark"/></svg><span class="word">Energy<em>Bench</em></span></a>
+    </div>
     <nav class="top-nav" aria-label="Sections">
       <a href="#how" class="hide-sm">How it works</a>
       <a href="#season" class="hide-sm">Season</a>
@@ -445,8 +460,8 @@ footer{border-top:1px solid var(--rule); padding:34px 0 56px; color:var(--ink2);
 <section id="bench">
   <div class="wrap bench">
     <div>
-      <p class="mono" style="color:var(--green)">Live now<i class="dot"></i></p>
-      <h2 style="margin-top:10px">EnergyBench, the forecasting half, runs every day</h2>
+      <p class="bench-head"><a href="https://energybench.foretec.co" class="logo bench-logo big" aria-label="EnergyBench"><svg><use href="#benchmark"/></svg><span class="word">Energy<em>Bench</em></span></a><span class="mono" style="color:var(--green)">Live<i class="dot"></i></span></p>
+      <h2 style="margin-top:16px">The forecasting half runs every day</h2>
       <p class="lede" style="margin-top:14px; font-size:1rem">Our sister project: 38+ forecasting models, from time-series foundation models to the grid operators&rsquo; own, locked before the day-ahead gate and scored in public.</p>
     </div>
     <p class="bench-links"><a href="https://energybench.foretec.co" class="go">Leaderboard &rarr;</a><a href="https://doi.org/10.57967/hf/11052">Open dataset &rarr;</a></p>
@@ -456,9 +471,12 @@ footer{border-top:1px solid var(--rule); padding:34px 0 56px; color:var(--ink2);
 
 <footer>
   <div class="wrap foot">
-    <a href="#top" class="logo" aria-label="EnergyLeague"><svg style="width:24px;height:24px"><use href="#podium"/></svg><span class="word">Energy<em>League</em></span></a>
-    <span>Run by Foretec with VUB, Brussels</span>
-    <span><a href="https://energybench.foretec.co">EnergyBench</a> &middot; <a href="https://github.com/ujohn33/foretec-energy-bench">GitHub</a></span>
+    <div class="umbrella">
+      <span class="ftc">Foretec</span>
+      <a href="#top" class="logo sm" aria-label="EnergyLeague"><svg><use href="#podium"/></svg><span class="word">Energy<em>League</em></span></a>
+      <a href="https://energybench.foretec.co" class="logo sm bench-logo" aria-label="EnergyBench"><svg><use href="#benchmark"/></svg><span class="word">Energy<em>Bench</em></span></a>
+    </div>
+    <span>With VUB, Brussels &middot; <a href="https://github.com/ujohn33/foretec-energy-bench">GitHub</a></span>
     <span><a href="mailto:evgeny@foretec.be">evgeny@foretec.be</a></span>
   </div>
 </footer>
