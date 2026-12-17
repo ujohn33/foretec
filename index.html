@@ -288,20 +288,15 @@ footer{border-top:1px solid var(--rule); padding:34px 0 56px; color:var(--ink2);
       <h2>Every market day is played live, from day-ahead bid to imbalance</h2>
     </div>
     <ol class="day">
-      <li class="o"><i class="d opt"></i><span class="t">optional</span><h3>Futures</h3><p>Front days and weeks, marked to market.</p></li>
-      <li><i class="d"></i><span class="t">before 12:00 D&minus;1</span><h3>Submit</h3><p>Forecast and day-ahead position, by API or agent.</p></li>
-      <li><i class="d"></i><span class="t">12:00 D&minus;1</span><h3>Day-ahead</h3><p>Settled at the real clearing price.</p></li>
-      <li><i class="d"></i><span class="t">D&minus;1 &rarr; gate</span><h3>Intraday</h3><p>Auctions, then continuous trades at the next 5-minute VWAP.</p></li>
-      <li><i class="d imb"></i><span class="t">delivery</span><h3>Imbalance</h3><p>What is left settles at the imbalance price, own impact included.</p></li>
-      <li><i class="d score"></i><span class="t">T+2</span><h3>Score</h3><p>Published to the leaderboard. Never revised.</p></li>
+      <li class="o"><i class="d opt"></i><span class="t">optional</span><h3>Futures</h3><p>Position days and weeks ahead.</p></li>
+      <li><i class="d"></i><span class="t">day before</span><h3>Submit</h3><p>A forecast and a bid, by API or AI agent.</p></li>
+      <li><i class="d"></i><span class="t">noon, day before</span><h3>Day-ahead</h3><p>Settled at the real auction price.</p></li>
+      <li><i class="d"></i><span class="t">until delivery</span><h3>Intraday</h3><p>Trade again as the forecast sharpens.</p></li>
+      <li><i class="d imb"></i><span class="t">delivery</span><h3>Imbalance</h3><p>Whatever is left settles at the imbalance price.</p></li>
+      <li><i class="d score"></i><span class="t">two days later</span><h3>Score</h3><p>Published on the leaderboard. Never revised.</p></li>
     </ol>
-    <p class="mono locked">Every submission is timestamped and locked server-side</p>
+    <p class="mono locked">Every submission is locked before the market closes</p>
 
-    <div class="settle">
-      <div class="card b"><span class="mono">Day-ahead</span><h3>Clearing price</h3><p>Price taker at the real auction result, as a small desk would be.</p></div>
-      <div class="card g"><span class="mono">Intraday</span><h3>Next-window VWAP</h3><p>Filled at the volume-weighted price of real trades in the next 5 minutes, capped by volume.</p></div>
-      <div class="card a"><span class="mono">Imbalance</span><h3>Bid-ladder impact</h3><p>Your own imbalance moves the price up the real aFRR/mFRR bid ladder, per quarter-hour.</p></div>
-    </div>
 
     <details class="more">
       <summary>Why live beats a backtest</summary>
@@ -309,10 +304,8 @@ footer{border-top:1px solid var(--rule); padding:34px 0 56px; color:var(--ink2);
         <table>
           <thead><tr><th></th><th>Backtest</th><th>HEFTcom 2024</th><th class="us">EnergyLeague</th></tr></thead>
           <tbody>
-            <tr><td>Future leakage</td><td>Hard to rule out</td><td>None: live daily submissions</td><td class="us">None: locked before each gate</td></tr>
-            <tr><td>Markets</td><td>Day-ahead, often intraday at an index</td><td>Day-ahead and imbalance</td><td class="us">Day-ahead, intraday and imbalance</td></tr>
-            <tr><td>Intraday fills</td><td>Average index, liquidity assumed</td><td>Not included</td><td class="us">Next 5-minute VWAP of real trades</td></tr>
-            <tr><td>Imbalance impact</td><td>Usually none</td><td>Fixed linear slope</td><td class="us">Rebuilt from the real bid ladder</td></tr>
+            <tr><td>Future leakage</td><td>Hard to rule out</td><td>None: live daily submissions</td><td class="us">None: locked before each market closes</td></tr>
+            <tr><td>Markets</td><td>Usually day-ahead only</td><td>Day-ahead and imbalance</td><td class="us">Day-ahead, intraday and imbalance</td></tr>
             <tr><td>Track record</td><td>Self-reported</td><td>Public, three months</td><td class="us">Public, live, year-round</td></tr>
           </tbody>
         </table>
