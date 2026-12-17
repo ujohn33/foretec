@@ -88,7 +88,8 @@ header.top{border-bottom:1px solid var(--rule); background:var(--ground); positi
 .top-nav{display:flex; gap:24px; align-items:center}
 .top-nav a{font-size:.86rem; color:var(--ink2); text-decoration:none; border-bottom:1px solid transparent; padding-bottom:2px}
 .top-nav a:hover{color:var(--ink); border-bottom-color:var(--rule)}
-.top-nav a.cta{color:var(--ink); font-weight:600; border-bottom-color:var(--league)}
+.top-nav a.cta{color:var(--ground); background:var(--ink); font-weight:600; padding:8px 14px; border-radius:2px; border-bottom:0}
+.top-nav a.cta:hover{opacity:.86; color:var(--ground)}
 .dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px var(--green-soft); margin-left:7px; vertical-align:1px}
 @media(max-width:760px){ .top-nav a.hide-sm{display:none} }
 
@@ -257,8 +258,9 @@ footer{border-top:1px solid var(--rule); padding:34px 0 56px; color:var(--ink2);
     <nav class="top-nav" aria-label="Sections">
       <a href="#how" class="hide-sm">How it works</a>
       <a href="#season" class="hide-sm">Season</a>
+      <a href="#partners" class="hide-sm">Partners</a>
       <a href="#join" class="hide-sm">Compete</a>
-      <a href="#partners" class="cta">Partners</a>
+      <a href="#bid" class="cta">Make a bid</a>
     </nav>
   </div>
 </header>
