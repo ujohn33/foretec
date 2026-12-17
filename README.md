@@ -35,7 +35,7 @@ Optional IPv6, same `@` name:
 
 `foretec.co` and `www.foretec.co` point at the Energy Bench server and redirect to https://energybench.foretec.co.
 
-Both forms (partner bids and the competition waiting list) post to the waiting list on that server (`https://energybench.foretec.co/api/waitlist`, the same list as
+The partner bid form posts to the waiting list on that server (`https://energybench.foretec.co/api/waitlist`, the same list as
 the competition page there); foretec.be is one of the two origins it accepts.
 
 ## Updating

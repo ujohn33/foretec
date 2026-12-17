@@ -259,7 +259,6 @@ footer{border-top:1px solid var(--rule); padding:34px 0 56px; color:var(--ink2);
       <a href="#how" class="hide-sm">How it works</a>
       <a href="#season" class="hide-sm">Season</a>
       <a href="#partners" class="hide-sm">Partners</a>
-      <a href="#join" class="hide-sm">Compete</a>
       <a href="#bid" class="cta">Make a bid</a>
     </nav>
   </div>
@@ -280,7 +279,7 @@ footer{border-top:1px solid var(--rule); padding:34px 0 56px; color:var(--ink2);
 
   <div class="actions">
     <a href="#partners" class="btn">Become a partner</a>
-    <a href="#join" class="btn ghost">Join the waiting list</a>
+    <a href="#how" class="btn ghost">How it works</a>
   </div>
 </div>
 
@@ -442,36 +441,6 @@ footer{border-top:1px solid var(--rule); padding:34px 0 56px; color:var(--ink2);
   </div>
 </section>
 
-<section id="join">
-  <div class="wrap">
-    <div class="panel split">
-      <div>
-        <h2>Compete in the League</h2>
-        <p class="lede" style="margin-top:14px; font-size:1rem">Join the waiting list for an invitation to the February test. At most one email a month.</p>
-      </div>
-      <form id="joinform" novalidate>
-        <div class="row2">
-          <div class="field"><label for="j-email">Email</label>
-            <input type="email" id="j-email" name="email" maxlength="254" required autocomplete="email" placeholder="you@example.com"></div>
-          <div class="field"><label for="j-role">I am</label>
-            <select id="j-role" name="role">
-              <option value="participant">a potential participant</option>
-              <option value="researcher">a researcher</option>
-              <option value="curious">just curious</option>
-            </select></div>
-        </div>
-        <div class="field"><label for="j-msg">Message <span class="opt">(optional)</span></label>
-          <textarea id="j-msg" name="message" rows="2" maxlength="1000" placeholder="Your team, your stack, a question"></textarea></div>
-        <div class="hp" aria-hidden="true"><label for="j-website">Leave this empty</label><input type="text" id="j-website" name="website" tabindex="-1" autocomplete="off"></div>
-        <label class="consent"><input type="checkbox" id="j-consent" required> Email me about EnergyLeague. I can unsubscribe at any time.</label>
-        <button type="submit" class="btn">Join the waiting list</button>
-        <p class="done" hidden>Thank you, you are on the list.</p>
-        <p class="err" hidden></p>
-        <p class="note">Stored on our own EU server, used only for this, deleted on request.</p>
-      </form>
-    </div>
-  </div>
-</section>
 
 <section id="bench">
   <div class="wrap bench">
@@ -515,7 +484,7 @@ footer{border-top:1px solid var(--rule); padding:34px 0 56px; color:var(--ink2);
   }
   bars.appendChild(frag);
 
-  /* both forms post to the waiting list shared with energybench.foretec.co */
+  /* the bid form posts to the list shared with energybench.foretec.co (role sponsor) */
   function wire(form, payload){
     var err = form.querySelector(".err"), done = form.querySelector(".done");
     function fail(msg){ err.textContent = msg; err.hidden = false; }
@@ -546,9 +515,6 @@ footer{border-top:1px solid var(--rule); padding:34px 0 56px; color:var(--ink2);
     var msg = document.getElementById("b-msg").value.trim();
     return {role: "sponsor", org: document.getElementById("b-org").value.trim(),
             message: ("Bid: " + document.getElementById("b-cat").value + (msg ? "\n" + msg : ""))};
-  });
-  wire(document.getElementById("joinform"), function(){
-    return {role: document.getElementById("j-role").value, message: document.getElementById("j-msg").value.trim()};
   });
 })();
 </script>
